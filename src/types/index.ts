@@ -104,7 +104,6 @@ export interface DeviceAlertStats {
 }
 
 /** 设备类型相关类型：管理端「设备类型」页使用 */
-
 export interface DeviceTypeItem {
   id: string;
   no?: number;
@@ -138,4 +137,28 @@ export interface DeviceTypeStats {
   categories: { name: string; count: number }[];
   /** 各上级类型的类型数，按首次出现顺序 */
   parentTypes: { name: string; count: number }[];
+}
+
+/** 区域项目排行相关类型：大屏右侧「区域项目排行」面板使用 */
+export interface RegionalRankingItem {
+  /** 省份 / 直辖市，如 福建 */
+  name: string;
+  /** 该区域项目数，如 182 */
+  count: number;
+}
+
+export interface RegionalRankingRow extends RegionalRankingItem {
+  /** 名次，如 04 */
+  rank: string;
+  /** 计数文字颜色类名，如 text-rose-300 */
+  color: string;
+}
+
+export interface RegionalRankingStats {
+  /** 榜单 10 个区域的项目总数 */
+  total: number;
+  /** 前三名，按项目数降序 */
+  top: RegionalRankingItem[];
+  /** 第 4–10 名，带名次与计数颜色 */
+  rest: RegionalRankingRow[];
 }

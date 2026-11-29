@@ -17,6 +17,7 @@ import { DeviceTypeManagement } from './components/DeviceTypeManagement';
 import { buildHistoryConfig } from './data/historySeries';
 import { TERMINAL_DEVICES, summarizeTerminalDevices } from './data/terminalDevices';
 import { OFFLINE_DEVICES, LOW_POWER_DEVICES, summarizeDeviceAlerts } from './data/deviceAlerts';
+import { REGIONAL_RANKING, summarizeRegionalRanking } from './data/regionalRanking';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -318,17 +319,35 @@ const ManagementBigScreen: React.FC<{
     { label: '地块面积', val: '38476.2', icon: 'area', unit: 'm²' },
   ];
 
-  const regionalRanking = [
-    { name: '福建', count: 182, gradient: 'from-[#00b4d8] to-[#0077b6]', width: '100%' },
-    { name: '江西', count: 154, gradient: 'from-[#b07d62] to-[#8d5b4c]', width: '84.6%' },
-    { name: '广东', count: 101, gradient: 'from-[#d90429] to-[#7209b7]', width: '55.5%' },
-    { name: '湖南', count: 96, gradient: 'from-[#f72585] to-[#b5179e]', width: '52.7%' },
-    { name: '山东', count: 83, gradient: 'from-[#f77f00] to-[#d62828]', width: '45.6%' },
-    { name: '安徽', count: 68, gradient: 'from-[#e85d04] to-[#dc2f02]', width: '37.4%' },
-    { name: '湖北', count: 42, gradient: 'from-[#48cae4] to-[#0096c7]', width: '23.1%' },
-    { name: '北京', count: 35, gradient: 'from-[#b5179e] to-[#7209b7]', width: '19.2%' },
-    { name: '四川', count: 23, gradient: 'from-[#e63946] to-[#ba181b]', width: '12.6%' },
-    { name: '上海', count: 16, gradient: 'from-[#70e000] to-[#38b000]', width: '8.8%' },
+  // 区域项目排行由数据驱动：前三名卡片、4–10 名网格与合计项数全部由榜单算出
+  const rankingStats = summarizeRegionalRanking(REGIONAL_RANKING);
+
+  // 前三名卡片样式：按名次取，榜首金、第二名银、第三名铜
+  const topCardStyles = [
+    {
+      badge: '👑 榜首 No.1',
+      card: 'bg-[#122852]/90 border-2 border-amber-400/70 shadow-[0_0_15px_rgba(250,204,21,0.25)]',
+      badgeCls: 'text-amber-300 bg-amber-500/20 px-2 border-amber-400/50',
+      nameCls: 'text-sm font-black text-amber-200',
+      countCls: 'text-base font-black font-mono text-[#fde047] drop-shadow-[0_0_8px_rgba(253,224,71,0.8)]',
+      unitCls: 'text-[10px] text-slate-300 font-sans font-normal',
+    },
+    {
+      badge: 'TOP 2',
+      card: 'bg-[#0b1c40]/90 border border-slate-400/40',
+      badgeCls: 'text-slate-300 bg-slate-500/20 px-1.5 border-slate-400/30',
+      nameCls: 'text-xs font-bold text-white',
+      countCls: 'text-sm font-black font-mono text-cyan-300',
+      unitCls: 'text-[9px] text-slate-400 font-sans font-normal',
+    },
+    {
+      badge: 'TOP 3',
+      card: 'bg-[#0b1c40]/90 border border-amber-700/50',
+      badgeCls: 'text-amber-500 bg-amber-700/20 px-1.5 border-amber-700/40',
+      nameCls: 'text-xs font-bold text-white',
+      countCls: 'text-sm font-black font-mono text-purple-300',
+      unitCls: 'text-[9px] text-slate-400 font-sans font-normal',
+    },
   ];
 
   const offlineEquipmentList = [
@@ -820,48 +839,25 @@ const ManagementBigScreen: React.FC<{
 
               <div className="flex-1 flex flex-col justify-between overflow-y-auto space-y-2">
                 <div className="grid grid-cols-3 gap-2 shrink-0">
-                  <div className="bg-[#0b1c40]/90 border border-slate-400/40 rounded-lg p-1.5 text-center flex flex-col items-center justify-between relative overflow-hidden">
-                    <div className="text-[10px] font-mono font-black text-slate-300 bg-slate-500/20 px-1.5 py-0.2 rounded border border-slate-400/30">
-                      TOP 2
-                    </div>
-                    <div className="text-xs font-bold text-white mt-0.5">江西</div>
-                    <div className="text-sm font-black font-mono text-cyan-300">
-                      154 <span className="text-[9px] text-slate-400 font-sans font-normal">项</span>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#122852]/90 border-2 border-amber-400/70 rounded-lg p-1.5 text-center flex flex-col items-center justify-between relative overflow-hidden shadow-[0_0_15px_rgba(250,204,21,0.25)]">
-                    <div className="text-[10px] font-mono font-black text-amber-300 bg-amber-500/20 px-2 py-0.2 rounded border border-amber-400/50">
-                      👑 榜首 No.1
-                    </div>
-                    <div className="text-sm font-black text-amber-200 mt-0.5">福建</div>
-                    <div className="text-base font-black font-mono text-[#fde047] drop-shadow-[0_0_8px_rgba(253,224,71,0.8)]">
-                      182 <span className="text-[10px] text-slate-300 font-sans font-normal">项</span>
-                    </div>
-                  </div>
-
-                  <div className="bg-[#0b1c40]/90 border border-amber-700/50 rounded-lg p-1.5 text-center flex flex-col items-center justify-between relative overflow-hidden">
-                    <div className="text-[10px] font-mono font-black text-amber-500 bg-amber-700/20 px-1.5 py-0.2 rounded border border-amber-700/40">
-                      TOP 3
-                    </div>
-                    <div className="text-xs font-bold text-white mt-0.5">广东</div>
-                    <div className="text-sm font-black font-mono text-purple-300">
-                      101 <span className="text-[9px] text-slate-400 font-sans font-normal">项</span>
-                    </div>
-                  </div>
+                  {[1, 0, 2].map((topIdx) => {
+                    const item = rankingStats.top[topIdx];
+                    const style = topCardStyles[topIdx];
+                    return (
+                      <div key={item.name} className={`${style.card} rounded-lg p-1.5 text-center flex flex-col items-center justify-between relative overflow-hidden`}>
+                        <div className={`text-[10px] font-mono font-black ${style.badgeCls} py-0.2 rounded border`}>
+                          {style.badge}
+                        </div>
+                        <div className={`${style.nameCls} mt-0.5`}>{item.name}</div>
+                        <div className={style.countCls}>
+                          {item.count} <span className={style.unitCls}>项</span>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
 
                 <div className="grid grid-cols-2 gap-1.5 text-xs font-mono">
-                  {[
-                    { rank: '04', name: '湖南', count: 96, color: 'text-rose-300' },
-                    { rank: '05', name: '山东', count: 83, color: 'text-amber-300' },
-                    { rank: '06', name: '安徽', count: 68, color: 'text-orange-300' },
-                    { rank: '07', name: '湖北', count: 42, color: 'text-cyan-300' },
-                    { rank: '08', name: '北京', count: 35, color: 'text-purple-300' },
-                    { rank: '09', name: '四川', count: 23, color: 'text-red-300' },
-                    { rank: '10', name: '上海', count: 16, color: 'text-emerald-300' },
-                    { rank: '∑', name: '合计', count: 704, color: 'text-cyan-400 font-black' },
-                  ].map(item => (
+                  {[...rankingStats.rest, { rank: '∑', name: '合计', count: rankingStats.total, color: 'text-cyan-400 font-black' }].map(item => (
                     <div 
                       key={item.name} 
                       className="flex items-center justify-between px-2 py-1 rounded bg-[#0b1c40]/60 border border-cyan-500/20 hover:border-cyan-400/40 hover:bg-[#0f2656] transition-colors"
