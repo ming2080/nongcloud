@@ -18,6 +18,7 @@ import { buildHistoryConfig } from './data/historySeries';
 import { TERMINAL_DEVICES, summarizeTerminalDevices } from './data/terminalDevices';
 import { OFFLINE_DEVICES, LOW_POWER_DEVICES, summarizeDeviceAlerts } from './data/deviceAlerts';
 import { REGIONAL_RANKING, summarizeRegionalRanking } from './data/regionalRanking';
+import { DEVICE_TYPE_DISTRIBUTION, WATER_TREND, summarizeDeviceDistribution, summarizeWaterTrend } from './data/deviceDistribution';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -36,23 +37,6 @@ const initialDeviceMaintenance = [
   { id: '8', name: 'AI农作物病虫害智能视频监视仪', code: 'CAM-001', type: '视频设备', superior: '华东大区LoRa汇聚基站2号', serial: 'g8i4j6k1h3f911f2dg8800163e13088g', expiry: '2029-10-10', address: '新疆维吾尔自治区石河子市经济技术开发区棉花高产核心区', status: '启用' },
   { id: '9', name: '华北温室大棚智能控制阀X31', code: 'X31', type: '灌溉控制器', superior: '华东大区LoRa汇聚基站1号', serial: 'x31-serial-id-001', expiry: '2029-10-10', address: '山东省潍坊市寿光市洛城街道现代农业高新技术示范园', status: '停用1' },
   { id: '10', name: '华北温室大棚智能控制阀X32', code: 'X32', type: '灌溉控制器', superior: '华东大区LoRa汇聚基站1号', serial: 'x32-serial-id-002', expiry: '2029-10-10', address: '山东省潍坊市寿光市洛城街道现代农业高新技术示范园', status: '停用1' },
-];
-
-const deviceTypePieData = [
-  { name: '物联网基站', value: 5, color: '#3b82f6' },
-  { name: '物联网灌溉控制器', value: 178, color: '#10b981' },
-  { name: '物联网转换网关', value: 7, color: '#f59e0b' },
-  { name: '视频监控设备', value: 10, color: '#8b5cf6' },
-];
-
-const waterTrendData = [
-  { month: '06月', water1: 120, water2: 80 },
-  { month: '07月', water1: 360, water2: 150 },
-  { month: '08月', water1: 220, water2: 190 },
-  { month: '09月', water1: 280, water2: 240 },
-  { month: '10月', water1: 260, water2: 210 },
-  { month: '11月', water1: 330, water2: 280 },
-  { month: '12月', water1: 250, water2: 230 },
 ];
 
 const getBatchTabMetadata = (tabType: string) => {
@@ -321,6 +305,9 @@ const ManagementBigScreen: React.FC<{
 
   // 区域项目排行由数据驱动：前三名卡片、4–10 名网格与合计项数全部由榜单算出
   const rankingStats = summarizeRegionalRanking(REGIONAL_RANKING);
+  // 设备类型分布总数、占比与用水趋势累计、峰值月份由分布数据算出
+  const distributionStats = summarizeDeviceDistribution(DEVICE_TYPE_DISTRIBUTION);
+  const waterTrendStats = summarizeWaterTrend(WATER_TREND);
 
   // 前三名卡片样式：按名次取，榜首金、第二名银、第三名铜
   const topCardStyles = [
@@ -4340,6 +4327,9 @@ export default function App() {
   const [lowPowerDevicesData] = useState(LOW_POWER_DEVICES);
   // 离线/低电量预警角标计数、最低电量与最早离线时间由预警清单算出
   const deviceAlertStats = summarizeDeviceAlerts(offlineDevicesData, lowPowerDevicesData);
+  // 设备类型分布总数、占比与用水趋势累计、峰值月份由分布数据算出
+  const distributionStats = summarizeDeviceDistribution(DEVICE_TYPE_DISTRIBUTION);
+  const waterTrendStats = summarizeWaterTrend(WATER_TREND);
   const [diagnosisDevice, setDiagnosisDevice] = useState<any | null>(null);
   const [deviceBindingList, setDeviceBindingList] = useState([
     { id: '1', serial: 'SN00231221000033131001', type: '电子阀门', parentSerial: 'SN0023122100003313100112', protocol: 'ZNY-AgriloT-v2.1', regTime: '2026-10-15 15:10:20', status: '已绑定' },
@@ -8270,7 +8260,7 @@ export default function App() {
                             <div className="flex items-center gap-2">
                               <h3 className="font-bold text-slate-800 text-base">设备类型占比</h3>
                               <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-600 border border-sky-200">
-                                4类·共200台
+                                {distributionStats.categoryCount}类·共{distributionStats.total}台
                               </span>
                             </div>
                             <p className="text-[11px] text-slate-400">物联网终端分类拓扑</p>
@@ -8282,28 +8272,23 @@ export default function App() {
                       </div>
 
                       <div className="space-y-4">
-                        {[
-                          { name: '物联网灌溉控制器', value: 178, pct: 89.0, color: 'bg-emerald-500', barBg: 'bg-emerald-50', text: 'text-emerald-700', badge: '核心执行端' },
-                          { name: '视频监控设备', value: 10, pct: 5.0, color: 'bg-purple-500', barBg: 'bg-purple-50', text: 'text-purple-700', badge: '图像视讯' },
-                          { name: '物联网转换网关', value: 7, pct: 3.5, color: 'bg-amber-500', barBg: 'bg-amber-50', text: 'text-amber-700', badge: '协议汇聚' },
-                          { name: '物联网基站', value: 5, pct: 2.5, color: 'bg-sky-500', barBg: 'bg-sky-50', text: 'text-sky-700', badge: 'LoRa骨干' },
-                        ].map(item => (
+                        {distributionStats.rows.map(item => (
                           <div key={item.name} className="p-2.5 rounded-xl bg-slate-50/50 border border-slate-100 hover:bg-slate-50 transition-colors">
                             <div className="flex justify-between items-center text-xs mb-1.5">
                               <div className="flex items-center gap-2">
-                                <span className={`w-2 h-2 rounded-full ${item.color}`}></span>
+                                <span className={`w-2 h-2 rounded-full ${item.dotClass}`}></span>
                                 <span className="font-bold text-slate-700">{item.name}</span>
                                 <span className="text-[10px] text-slate-400">{item.badge}</span>
                               </div>
                               <div className="flex items-center gap-1.5 font-mono">
                                 <span className="font-bold text-slate-800">{item.value}台</span>
-                                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${item.barBg} ${item.text}`}>
+                                <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${item.barBg} ${item.textClass}`}>
                                   {item.pct}%
                                 </span>
                               </div>
                             </div>
                             <div className="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
-                              <div className={`${item.color} h-full rounded-full transition-all duration-500`} style={{ width: `${item.pct}%` }}></div>
+                              <div className={`${item.dotClass} h-full rounded-full transition-all duration-500`} style={{ width: `${item.pct}%` }}></div>
                             </div>
                           </div>
                         ))}
@@ -8311,7 +8296,7 @@ export default function App() {
                     </div>
                     <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
                       <span>骨干节点健康度: 100%</span>
-                      <span className="font-mono text-slate-600">总容量: 200/200</span>
+                      <span className="font-mono text-slate-600">总容量: {distributionStats.total}/{distributionStats.total}</span>
                     </div>
                   </div>
 
@@ -14480,48 +14465,20 @@ export default function App() {
                   <h3 className="text-sm font-extrabold text-slate-800 flex items-center gap-2">
                     <Cpu className="text-blue-600" size={18} /> 设备类型分布
                   </h3>
-                  <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full font-mono">200台</span>
+                  <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full font-mono">{distributionStats.total}台</span>
                 </div>
                 <div className="space-y-4 text-xs">
-                  <div className="space-y-1.5">
-                    <div className="flex justify-between text-slate-600 font-medium">
-                      <span>📦 物联网基站</span>
-                      <span className="font-mono font-bold text-slate-800">5 台</span>
+                  {distributionStats.rows.map((item) => (
+                    <div key={item.name} className="space-y-1.5">
+                      <div className="flex justify-between text-slate-600 font-medium">
+                        <span>{item.icon} {item.name}</span>
+                        <span className="font-mono font-bold text-slate-800">{item.value} 台</span>
+                      </div>
+                      <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div className="h-full rounded-full" style={{ width: `${item.pct}%`, backgroundColor: item.color }}></div>
+                      </div>
                     </div>
-                    <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                      <div className="bg-blue-600 h-full rounded-full" style={{ width: '15%' }}></div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <div className="flex justify-between text-slate-600 font-medium">
-                      <span>📦 物联网灌溉控制器</span>
-                      <span className="font-mono font-bold text-slate-800">178 台</span>
-                    </div>
-                    <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                      <div className="bg-emerald-500 h-full rounded-full" style={{ width: '89%' }}></div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <div className="flex justify-between text-slate-600 font-medium">
-                      <span>📦 物联网转换网关</span>
-                      <span className="font-mono font-bold text-slate-800">7 台</span>
-                    </div>
-                    <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                      <div className="bg-amber-500 h-full rounded-full" style={{ width: '25%' }}></div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <div className="flex justify-between text-slate-600 font-medium">
-                      <span>📹 视频监控设备</span>
-                      <span className="font-mono font-bold text-slate-800">10 台</span>
-                    </div>
-                    <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                      <div className="bg-indigo-500 h-full rounded-full" style={{ width: '35%' }}></div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
@@ -14538,7 +14495,7 @@ export default function App() {
                 </div>
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={waterTrendData}>
+                    <BarChart data={WATER_TREND}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                       <XAxis dataKey="month" stroke="#94a3b8" fontSize={11} />
                       <YAxis stroke="#94a3b8" fontSize={11} />
@@ -14548,6 +14505,7 @@ export default function App() {
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
+                <p className="text-[11px] text-slate-400">累计用水：水表1 {waterTrendStats.totalWater1} · 水表2 {waterTrendStats.totalWater2}；峰值月份 {waterTrendStats.peakMonth}（合计 {waterTrendStats.peakTotal}）</p>
               </div>
             </div>
 
@@ -26235,12 +26193,12 @@ export default function App() {
                     <h2 className="text-base font-extrabold text-slate-800 flex items-center gap-2.5">
                       <span className="p-2 rounded-xl bg-emerald-50 text-emerald-600"><Cpu size={18} /></span> 设备类型分布
                     </h2>
-                    <span className="text-xs bg-emerald-50 text-emerald-700 font-bold px-2.5 py-1 rounded-full">200台</span>
+                    <span className="text-xs bg-emerald-50 text-emerald-700 font-bold px-2.5 py-1 rounded-full">{distributionStats.total}台</span>
                   </div>
 
                   <div className="space-y-3 my-2">
-                    {deviceTypePieData.map((item, idx) => {
-                      const percentage = Math.round((item.value / 200) * 100);
+                    {distributionStats.rows.map((item, idx) => {
+                      const percentage = Math.round((item.value / distributionStats.total) * 100);
                       return (
                         <div key={idx} className="bg-slate-50/80 p-3 rounded-2xl space-y-1.5 border border-slate-100">
                           <div className="flex justify-between text-xs font-bold text-slate-700">
@@ -26282,7 +26240,7 @@ export default function App() {
 
                 <div className="h-60 w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={waterTrendData}>
+                    <BarChart data={WATER_TREND}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
                       <XAxis dataKey="month" stroke="#94a3b8" tickLine={false} />
                       <YAxis stroke="#94a3b8" tickLine={false} axisLine={false} />
@@ -26292,6 +26250,7 @@ export default function App() {
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
+                <p className="text-[11px] text-slate-400">累计用水：水表1 {waterTrendStats.totalWater1} · 水表2 {waterTrendStats.totalWater2}；峰值月份 {waterTrendStats.peakMonth}（合计 {waterTrendStats.peakTotal}）</p>
               </div>
             </div>
 

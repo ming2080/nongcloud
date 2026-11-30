@@ -162,3 +162,58 @@ export interface RegionalRankingStats {
   /** 第 4–10 名，带名次与计数颜色 */
   rest: RegionalRankingRow[];
 }
+
+/** 设备类型分布相关类型：三处「设备类型分布 / 占比」面板与两处「用水趋势分析」共用 */
+export interface DeviceTypeDistributionItem {
+  /** 类型名称，如 物联网灌溉控制器 */
+  name: string;
+  /** 该类型设备台数 */
+  value: number;
+  /** 饼图 / 占比条主色（十六进制） */
+  color: string;
+  /** 列表行前的图标，如 📦 / 📹 */
+  icon: string;
+  /** 类型定位角标，如 核心执行端 */
+  badge: string;
+  /** 占比面板圆点颜色类名，如 bg-emerald-500 */
+  dotClass: string;
+  /** 占比面板百分比角标底色类名，如 bg-emerald-50 */
+  barBg: string;
+  /** 占比面板百分比角标文字颜色类名，如 text-emerald-700 */
+  textClass: string;
+}
+
+export interface DeviceTypeDistributionRow extends DeviceTypeDistributionItem {
+  /** 占总台数的百分比，保留 1 位小数 */
+  pct: number;
+}
+
+export interface DeviceTypeDistributionStats {
+  /** 全部类型设备台数之和 */
+  total: number;
+  /** 类型种数 */
+  categoryCount: number;
+  /** 各类型行，按台数降序，带占比 */
+  rows: DeviceTypeDistributionRow[];
+}
+
+/** 用水趋势相关类型：两处「用水趋势分析」柱状图使用 */
+export interface WaterTrendMonth {
+  /** 月份，如 06月 */
+  month: string;
+  /** 水表1 当月用水量 */
+  water1: number;
+  /** 水表2 当月用水量 */
+  water2: number;
+}
+
+export interface WaterTrendStats {
+  /** 水表1 累计用水量 */
+  totalWater1: number;
+  /** 水表2 累计用水量 */
+  totalWater2: number;
+  /** 用水峰值月份，如 11月 */
+  peakMonth: string;
+  /** 峰值月份两表合计用水量 */
+  peakTotal: number;
+}
