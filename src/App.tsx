@@ -19,6 +19,7 @@ import { TERMINAL_DEVICES, summarizeTerminalDevices } from './data/terminalDevic
 import { OFFLINE_DEVICES, LOW_POWER_DEVICES, summarizeDeviceAlerts } from './data/deviceAlerts';
 import { REGIONAL_RANKING, summarizeRegionalRanking } from './data/regionalRanking';
 import { DEVICE_TYPE_DISTRIBUTION, WATER_TREND, summarizeDeviceDistribution, summarizeWaterTrend } from './data/deviceDistribution';
+import { OFFLINE_EQUIPMENT, summarizeOfflineEquipment } from './data/offlineEquipment';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -337,18 +338,8 @@ const ManagementBigScreen: React.FC<{
     },
   ];
 
-  const offlineEquipmentList = [
-    { project: '健康步道智慧灌溉项目', device: '物联网灌溉控制器1#' },
-    { project: '健康步道智慧灌溉项目', device: '物联网灌溉控制器4#' },
-    { project: '金榜公园智慧灌溉项目', device: '物联网基站中信1#' },
-    { project: '金榜公园智慧灌溉项目', device: '物联网基站中信1#' },
-    { project: '金榜公园智慧灌溉项目', device: '物联网基站中信1#' },
-    { project: '金榜公园智慧灌溉项目', device: '物联网基站中信1#' },
-    { project: '金榜公园智慧灌溉项目', device: '物联网基站中信1#' },
-    { project: '金榜公园智慧灌溉项目', device: '物联网灌溉控制器1#' },
-    { project: '植物园智慧灌溉示范区', device: '物联网气象传感器2#' },
-    { project: '园林植物园智慧滴灌工程', device: '物联网电磁阀X02#' },
-  ];
+  // 离线设备告警总数、涉及项目数与按项目分组台数由告警清单算出
+  const offlineEquipmentStats = summarizeOfflineEquipment(OFFLINE_EQUIPMENT);
 
   return (
     <div className="fixed inset-0 z-50 bg-[#050c1f] text-slate-100 font-sans flex flex-col justify-between overflow-hidden select-none">
@@ -876,12 +867,12 @@ const ManagementBigScreen: React.FC<{
                 </div>
                 <span className="text-[10px] font-mono text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/30 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
-                  10台告警中
+                  {offlineEquipmentStats.total}台告警中
                 </span>
               </div>
 
               <div className="flex-1 overflow-y-auto space-y-1 pr-1 font-sans text-xs">
-                {offlineEquipmentList.map((item, i) => (
+                {OFFLINE_EQUIPMENT.map((item, i) => (
                   <div 
                     key={i} 
                     className="flex items-center justify-between py-1.5 px-2 rounded bg-[#0b1c40]/50 hover:bg-[#0f2759] border border-transparent hover:border-cyan-500/30 transition-colors group"

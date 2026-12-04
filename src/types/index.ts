@@ -103,6 +103,28 @@ export interface DeviceAlertStats {
   earliestOfflineTime: string;
 }
 
+/** 大屏「离线设备实时告警」相关类型：大屏右侧离线告警面板使用 */
+export interface OfflineEquipmentItem {
+  /** 所属项目，如 健康步道智慧灌溉项目 */
+  project: string;
+  /** 离线设备名称，如 物联网灌溉控制器1# */
+  device: string;
+}
+
+export interface OfflineEquipmentProjectCount {
+  project: string;
+  count: number;
+}
+
+export interface OfflineEquipmentStats {
+  /** 告警总数，即清单条数 */
+  total: number;
+  /** 涉及项目数 */
+  projectCount: number;
+  /** 按项目分组的告警台数，按台数从多到少排列 */
+  byProject: OfflineEquipmentProjectCount[];
+}
+
 /** 设备类型相关类型：管理端「设备类型」页使用 */
 export interface DeviceTypeItem {
   id: string;
