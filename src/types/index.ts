@@ -239,3 +239,18 @@ export interface WaterTrendStats {
   /** 峰值月份两表合计用水量 */
   peakTotal: number;
 }
+
+/** 传感参数逐时序列相关类型：生产管理「历史曲线」面板使用 */
+export interface ParamSeriesPoint {
+  /** 采样时刻，如 10-13 14:00 */
+  time: string;
+  /** 监测值 */
+  val: number;
+}
+
+export interface ParamSeriesConfig {
+  /** 参数单位，如 摄氏度 ℃ / %RH / m/s */
+  unit: string;
+  /** 逐时监测序列 */
+  data: ParamSeriesPoint[];
+}

@@ -20,6 +20,7 @@ import { OFFLINE_DEVICES, LOW_POWER_DEVICES, summarizeDeviceAlerts } from './dat
 import { REGIONAL_RANKING, summarizeRegionalRanking } from './data/regionalRanking';
 import { DEVICE_TYPE_DISTRIBUTION, WATER_TREND, summarizeDeviceDistribution, summarizeWaterTrend } from './data/deviceDistribution';
 import { OFFLINE_EQUIPMENT, summarizeOfflineEquipment } from './data/offlineEquipment';
+import { getParamConfig } from './data/paramSeries';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -90,100 +91,6 @@ const getBatchTabMetadata = (tabType: string) => {
         field2Label: '最大开启时长',
         field3Label: '电量上报周期',
         iconBg: 'bg-emerald-500'
-      };
-  }
-};
-
-const getParamConfig = (param: string) => {
-  switch (param) {
-    case '温度':
-      return {
-        unit: '摄氏度 ℃',
-        data: [
-          { time: '10-13 14:00', val: 22 }, { time: '10-13 15:00', val: 25 }, { time: '10-13 16:00', val: 28 },
-          { time: '10-13 17:00', val: 32 }, { time: '10-13 18:00', val: 36 }, { time: '10-13 19:00', val: 35 },
-          { time: '10-13 20:00', val: 33 }, { time: '10-13 21:00', val: 30 }, { time: '10-13 22:00', val: 26 }
-        ]
-      };
-    case '湿度':
-      return {
-        unit: '%RH',
-        data: [
-          { time: '10-13 14:00', val: 68 }, { time: '10-13 15:00', val: 64 }, { time: '10-13 16:00', val: 58 },
-          { time: '10-13 17:00', val: 50 }, { time: '10-13 18:00', val: 45 }, { time: '10-13 19:00', val: 48 },
-          { time: '10-13 20:00', val: 52 }, { time: '10-13 21:00', val: 59 }, { time: '10-13 22:00', val: 63 }
-        ]
-      };
-    case '风速':
-      return {
-        unit: 'm/s',
-        data: [
-          { time: '10-13 14:00', val: 1.5 }, { time: '10-13 15:00', val: 2.2 }, { time: '10-13 16:00', val: 3.8 },
-          { time: '10-13 17:00', val: 4.2 }, { time: '10-13 18:00', val: 3.5 }, { time: '10-13 19:00', val: 2.9 },
-          { time: '10-13 20:00', val: 2.1 }, { time: '10-13 21:00', val: 1.8 }, { time: '10-13 22:00', val: 1.2 }
-        ]
-      };
-    case '雨量':
-      return {
-        unit: 'mm',
-        data: [
-          { time: '10-13 14:00', val: 0 }, { time: '10-13 15:00', val: 0.5 }, { time: '10-13 16:00', val: 2.1 },
-          { time: '10-13 17:00', val: 4.5 }, { time: '10-13 18:00', val: 1.2 }, { time: '10-13 19:00', val: 0.1 },
-          { time: '10-13 20:00', val: 0 }, { time: '10-13 21:00', val: 0 }, { time: '10-13 22:00', val: 0 }
-        ]
-      };
-    case 'PM2.5':
-      return {
-        unit: 'μg/m³',
-        data: [
-          { time: '10-13 14:00', val: 30 }, { time: '10-13 15:00', val: 38 }, { time: '10-13 16:00', val: 45 },
-          { time: '10-13 17:00', val: 36 }, { time: '10-13 18:00', val: 28 }, { time: '10-13 19:00', val: 32 },
-          { time: '10-13 20:00', val: 35 }, { time: '10-13 21:00', val: 40 }, { time: '10-13 22:00', val: 42 }
-        ]
-      };
-    case '大气压':
-      return {
-        unit: 'kPa',
-        data: [
-          { time: '10-13 14:00', val: 101.2 }, { time: '10-13 15:00', val: 101.3 }, { time: '10-13 16:00', val: 101.1 },
-          { time: '10-13 17:00', val: 100.9 }, { time: '10-13 18:00', val: 100.7 }, { time: '10-13 19:00', val: 100.8 },
-          { time: '10-13 20:00', val: 101.0 }, { time: '10-13 21:00', val: 101.2 }, { time: '10-13 22:00', val: 101.3 }
-        ]
-      };
-    case '光照度':
-      return {
-        unit: 'Lux',
-        data: [
-          { time: '10-13 14:00', val: 1500 }, { time: '10-13 15:00', val: 4200 }, { time: '10-13 16:00', val: 8900 },
-          { time: '10-13 17:00', val: 12000 }, { time: '10-13 18:00', val: 14500 }, { time: '10-13 19:00', val: 13200 },
-          { time: '10-13 20:00', val: 9800 }, { time: '10-13 21:00', val: 5400 }, { time: '10-13 22:00', val: 2100 }
-        ]
-      };
-    case '风向':
-      return {
-        unit: '°',
-        data: [
-          { time: '10-13 14:00', val: 45 }, { time: '10-13 15:00', val: 90 }, { time: '10-13 16:00', val: 135 },
-          { time: '10-13 17:00', val: 180 }, { time: '10-13 18:00', val: 225 }, { time: '10-13 19:00', val: 270 },
-          { time: '10-13 20:00', val: 315 }, { time: '10-13 21:00', val: 45 }, { time: '10-13 22:00', val: 90 }
-        ]
-      };
-    case '氧气':
-      return {
-        unit: '%',
-        data: [
-          { time: '10-13 14:00', val: 20.9 }, { time: '10-13 15:00', val: 20.8 }, { time: '10-13 16:00', val: 20.9 },
-          { time: '10-13 17:00', val: 21.0 }, { time: '10-13 18:00', val: 20.9 }, { time: '10-13 19:00', val: 20.8 },
-          { time: '10-13 20:00', val: 20.9 }, { time: '10-13 21:00', val: 21.0 }, { time: '10-13 22:00', val: 20.9 }
-        ]
-      };
-    default:
-      return {
-        unit: '单位',
-        data: [
-          { time: '10-13 14:00', val: 20 }, { time: '10-13 16:00', val: 25 }, { time: '10-13 18:00', val: 30 },
-          { time: '10-13 20:00', val: 28 }, { time: '10-13 22:00', val: 22 }
-        ]
       };
   }
 };
