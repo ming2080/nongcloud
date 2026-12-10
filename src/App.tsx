@@ -21,6 +21,7 @@ import { REGIONAL_RANKING, summarizeRegionalRanking } from './data/regionalRanki
 import { DEVICE_TYPE_DISTRIBUTION, WATER_TREND, summarizeDeviceDistribution, summarizeWaterTrend } from './data/deviceDistribution';
 import { OFFLINE_EQUIPMENT, summarizeOfflineEquipment } from './data/offlineEquipment';
 import { getParamConfig } from './data/paramSeries';
+import { BIG_SCREEN_DEVICE_TYPES, NATIONAL_METRICS, summarizeBigScreenDeviceTypes } from './data/bigScreenOverview';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -190,26 +191,8 @@ const ManagementBigScreen: React.FC<{
     return () => clearInterval(timer);
   }, []);
 
-  const deviceTypesData = [
-    { id: 1, name: 'Lora基站', count: 31, icon: 'tower' },
-    { id: 2, name: '小型气象站', count: 31, icon: 'windmill' },
-    { id: 3, name: '视频监控设备', count: 82, icon: 'camera' },
-    { id: 4, name: '电表监测设备', count: 31, icon: 'powerMeter' },
-    { id: 5, name: '水表监测设备', count: 31, icon: 'waterMeter' },
-    { id: 6, name: '水压传感器', count: 82, icon: 'sensor' },
-    { id: 7, name: '电磁阀门', count: 231, icon: 'valve' },
-    { id: 8, name: '水肥一体机', count: 17, icon: 'fertilizer' },
-    { id: 9, name: '滤水处理器', count: 13, icon: 'filter' },
-  ];
-
-  const nationalMetrics = [
-    { label: '项目总数', val: '31', icon: 'projects' },
-    { label: '设备总数', val: '232', icon: 'devices' },
-    { label: '在线设备', val: '215', icon: 'online' },
-    { label: '离线设备', val: '17', icon: 'offline' },
-    { label: '地块数量', val: '122', icon: 'plots' },
-    { label: '地块面积', val: '38476.2', icon: 'area', unit: 'm²' },
-  ];
+  // 设备类型遥测由数据驱动：标题类型种数与在网台数、占比条分母由类型清单算出
+  const deviceTypeStats = summarizeBigScreenDeviceTypes(BIG_SCREEN_DEVICE_TYPES);
 
   // 区域项目排行由数据驱动：前三名卡片、4–10 名网格与合计项数全部由榜单算出
   const rankingStats = summarizeRegionalRanking(REGIONAL_RANKING);
@@ -401,13 +384,13 @@ const ManagementBigScreen: React.FC<{
                 </div>
                 <span className="text-[10px] font-mono text-emerald-400 font-bold flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                  9类终端·470台在网
+                  {deviceTypeStats.typeCount}类终端·{deviceTypeStats.totalCount}台在网
                 </span>
               </div>
 
               <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
-                {deviceTypesData.map(dev => {
-                  const maxCount = 231;
+                {BIG_SCREEN_DEVICE_TYPES.map(dev => {
+                  const maxCount = deviceTypeStats.maxCount;
                   const ratioPct = Math.max(12, Math.round((dev.count / maxCount) * 100));
                   return (
                     <div 
@@ -494,7 +477,7 @@ const ManagementBigScreen: React.FC<{
               </div>
               
               <div className="grid grid-cols-6 divide-x divide-cyan-500/20 text-center py-1">
-                {nationalMetrics.map((item, index) => (
+                {NATIONAL_METRICS.map((item, index) => (
                   <div key={item.label} className="px-2 flex flex-col items-center justify-center group hover:bg-cyan-500/5 transition-colors py-1 relative">
                     <div className="w-4 h-[1.5px] bg-cyan-400/60 mb-1 rounded-full group-hover:w-8 group-hover:bg-cyan-300 transition-all"></div>
                     <div className="flex items-center gap-1.5 mb-1">

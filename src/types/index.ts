@@ -254,3 +254,34 @@ export interface ParamSeriesConfig {
   /** 逐时监测序列 */
   data: ParamSeriesPoint[];
 }
+
+/** 大屏总览相关类型：管理端大屏「设备类型遥测」与「全国核心运行数据中枢」两块面板使用 */
+export interface BigScreenDeviceType {
+  id: number;
+  /** 类型名称，如 电磁阀门 */
+  name: string;
+  /** 该类型设备台数 */
+  count: number;
+  /** 行首图标键名，如 tower / valve */
+  icon: string;
+}
+
+export interface NationalMetric {
+  /** 指标名称，如 设备总数 */
+  label: string;
+  /** 指标数值（展示用字符串） */
+  val: string;
+  /** 图标键名，如 projects / online */
+  icon: string;
+  /** 数值单位，如 m²，无单位时省略 */
+  unit?: string;
+}
+
+export interface BigScreenDeviceTypeStats {
+  /** 设备类型种数 */
+  typeCount: number;
+  /** 全部类型设备台数之和 */
+  totalCount: number;
+  /** 单类最大台数，用于占比条归一化 */
+  maxCount: number;
+}
