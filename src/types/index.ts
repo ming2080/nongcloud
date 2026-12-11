@@ -103,6 +103,32 @@ export interface DeviceAlertStats {
   earliestOfflineTime: string;
 }
 
+/** 设备维护相关类型：设备管理「设备维护」页使用 */
+export interface DeviceMaintenanceItem {
+  id: string;
+  name: string;
+  code: string;
+  type: string;
+  superior: string;
+  serial: string;
+  /** 过期时间，如 2029-10-10 */
+  expiry: string;
+  address: string;
+  /** 启用 / 停用（历史数据含「停用1」写法，按非「启用」计入停用） */
+  status: string;
+}
+
+export interface DeviceMaintenanceStats {
+  /** 设备总数 */
+  total: number;
+  /** 启用设备数 */
+  enabledCount: number;
+  /** 停用设备数 */
+  disabledCount: number;
+  /** 覆盖的设备类型数 */
+  typeCount: number;
+}
+
 /** 大屏「离线设备实时告警」相关类型：大屏右侧离线告警面板使用 */
 export interface OfflineEquipmentItem {
   /** 所属项目，如 健康步道智慧灌溉项目 */
