@@ -311,3 +311,30 @@ export interface BigScreenDeviceTypeStats {
   /** 单类最大台数，用于占比条归一化 */
   maxCount: number;
 }
+
+/** 组织机构相关类型：系统管理「组织机构」页使用 */
+export interface OrganizationItem {
+  id: string;
+  name: string;
+  /** 上级机构名称，顶级机构为「无 (顶级机构)」 */
+  parent: string;
+  /** 编制人数展示文案，如 35人 */
+  count: string;
+  leader: string;
+  phone: string;
+  desc: string;
+  /** 启用 / 停用 */
+  status: string;
+  sort: number;
+}
+
+export interface OrganizationStats {
+  /** 组织总数 */
+  total: number;
+  /** 启用状态的组织数 */
+  enabledCount: number;
+  /** 顶级机构数（无上级） */
+  topLevelCount: number;
+  /** 下属部门数（有上级机构） */
+  departmentCount: number;
+}

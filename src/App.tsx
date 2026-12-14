@@ -23,6 +23,7 @@ import { OFFLINE_EQUIPMENT, summarizeOfflineEquipment } from './data/offlineEqui
 import { getParamConfig } from './data/paramSeries';
 import { BIG_SCREEN_DEVICE_TYPES, NATIONAL_METRICS, summarizeBigScreenDeviceTypes } from './data/bigScreenOverview';
 import { DEVICE_MAINTENANCE, summarizeDeviceMaintenance } from './data/deviceMaintenance';
+import { INITIAL_ORGANIZATIONS, summarizeOrganizations } from './data/organizations';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -2251,14 +2252,7 @@ export default function App() {
     { id: 10, name: '第10路传感器', remark: '第十路传感器，有害气体与CO浓度安全监控仪', sort: 10, creator: '管理员', time: '2026-10-13 09:40:00' },
   ]);
 
-  const [organizations, setOrganizations] = useState([
-    { id: 'hq', name: '福建省智慧农业研究院 (总部)', parent: '无 (顶级机构)', count: '128人', leader: '林院长 (党委书记)', phone: '0591-88889999', desc: '全面统筹全省智慧农业科研、物联网示范园区建设及重大专项推进工作。', status: '启用', sort: 1 },
-    { id: 'dept-1', name: '农艺技术研发部', parent: '福建省智慧农业研究院 (总部)', count: '35人', leader: '王芳 (高级农艺师)', phone: '0591-88331122', desc: '负责多花黄精、葛根、铁皮石斛等道地中药材良种选育与高产栽培技术攻关。', status: '启用', sort: 2 },
-    { id: 'dept-2', name: '示范基地管理部', parent: '福建省智慧农业研究院 (总部)', count: '48人', leader: '陈建明 (首席专家)', phone: '0591-88332211', desc: '全面负责园区多花黄精、葛根等中药材示范种植基地的大田物联网监控、水肥一体化管理及农事生产调度。', status: '启用', sort: 3 },
-    { id: 'dept-3', name: '物联网运维保障部', parent: '福建省智慧农业研究院 (总部)', count: '45人', leader: '李伟 (运维总监)', phone: '0591-88333344', desc: '负责全园区气象站、土壤墒情传感器、视频监控及水肥灌溉控制设备的巡检与维护。', status: '启用', sort: 4 },
-    { id: 'dept-4', name: '水肥智能灌溉中心', parent: '福建省智慧农业研究院 (总部)', count: '22人', leader: '周伟 (技术主管)', phone: '0591-88335566', desc: '负责数字大棚与露天大田水肥一体化脉冲滴灌设备的调度运维。', status: '启用', sort: 5 },
-    { id: 'dept-5', name: '综合办公室', parent: '福建省智慧农业研究院 (总部)', count: '18人', leader: '林静 (办公室主任)', phone: '0591-88337788', desc: '负责研究院日常行政协调、对外合作及后勤综合保障。', status: '启用', sort: 6 },
-  ]);
+  const [organizations, setOrganizations] = useState(INITIAL_ORGANIZATIONS);
   const [selectedOrgId, setSelectedOrgId] = useState('dept-2');
   const [showAddOrgModal, setShowAddOrgModal] = useState(false);
   const [isOrgModalOpen, setIsOrgModalOpen] = useState(false);
@@ -10965,6 +10959,17 @@ export default function App() {
                         <span>新增组织</span>
                       </button>
                     </div>
+                    {(() => {
+                      const orgStats = summarizeOrganizations(organizations);
+                      return (
+                        <div className="text-[11px] text-slate-500 bg-slate-50 border border-slate-100 rounded px-2.5 py-1.5">
+                          共 <span className="font-mono font-bold text-slate-700">{orgStats.total}</span> 个组织
+                          · 启用 <span className="font-mono font-bold text-emerald-600">{orgStats.enabledCount}</span>
+                          · 顶级机构 <span className="font-mono font-bold text-slate-700">{orgStats.topLevelCount}</span>
+                          · 下属部门 <span className="font-mono font-bold text-slate-700">{orgStats.departmentCount}</span>
+                        </div>
+                      );
+                    })()}
                     <div className="space-y-1.5 font-sans text-xs">
                       {organizations.map((org) => {
                         const isSelected = org.id === selectedOrgId;
