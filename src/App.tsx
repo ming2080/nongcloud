@@ -24,6 +24,7 @@ import { getParamConfig } from './data/paramSeries';
 import { BIG_SCREEN_DEVICE_TYPES, NATIONAL_METRICS, summarizeBigScreenDeviceTypes } from './data/bigScreenOverview';
 import { DEVICE_MAINTENANCE, summarizeDeviceMaintenance } from './data/deviceMaintenance';
 import { INITIAL_ORGANIZATIONS, summarizeOrganizations } from './data/organizations';
+import { INITIAL_SYSTEM_ROLES, summarizeSystemRoles } from './data/systemRoles';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -2325,20 +2326,7 @@ export default function App() {
     confirmPassword: '',
     org: '综合办公室'
   });
-  const [systemRoles, setSystemRoles] = useState([
-    { id: 1, name: '超级管理员', code: 'SUPER_ADMIN', status: '已启用', isPublic: '否', count: 1, creator: '管理员', createTime: '2026-10-12 14:30:00', remark: '拥有全系统最高权限' },
-    { id: 2, name: '农艺科研专家', code: 'AGRI_EXPERT', status: '已启用', isPublic: '是', count: 5, creator: '林院长', createTime: '2026-10-10 11:20:15', remark: '负责中药材育种与栽培指导' },
-    { id: 3, name: '示范基地主管', code: 'BASE_DIRECTOR', status: '已启用', isPublic: '否', count: 12, creator: '陈建明', createTime: '2026-10-08 09:15:40', remark: '负责园区示范基地生产调度' },
-    { id: 4, name: '物联网运维组长', code: 'IOT_LEADER', status: '已启用', isPublic: '否', count: 8, creator: '李伟', createTime: '2026-10-05 16:40:22', remark: '负责气象站与传感器运维' },
-    { id: 5, name: '水肥智能灌溉员', code: 'IRRIGATION_OP', status: '已启用', isPublic: '否', count: 6, creator: '王芳', createTime: '2026-10-01 10:05:00', remark: '负责水肥一体化阀门控制' },
-    { id: 6, name: '大田巡检专员', code: 'INSPECTOR', status: '已启用', isPublic: '是', count: 15, creator: '运维部', createTime: '2026-09-28 14:22:11', remark: '负责日常农情巡视与上报' },
-    { id: 7, name: '质检合规专员', code: 'QUALITY_OFFICER', status: '已启用', isPublic: '否', count: 3, creator: '综合办', createTime: '2026-09-25 09:33:00', remark: '负责农产品质量安全检测' },
-    { id: 8, name: '设备数据分析员', code: 'DATA_ANALYST', status: '已启用', isPublic: '否', count: 4, creator: '技术中心', createTime: '2026-09-20 15:10:45', remark: '负责环境与水肥曲线分析' },
-    { id: 9, name: '园区安防监控员', code: 'SECURITY_GUARD', status: '已禁用', isPublic: '否', count: 2, creator: '保卫科', createTime: '2026-09-18 08:50:30', remark: '负责视频监控与出入管理' },
-    { id: 10, name: '访客审计员', code: 'AUDITOR', status: '已启用', isPublic: '是', count: 1, creator: '审计处', createTime: '2026-09-15 13:00:00', remark: '负责系统日志与权限审计' },
-    { id: 11, name: '气象监测主管', code: 'WEATHER_LEADER', status: '已启用', isPublic: '是', count: 4, creator: '气象台', createTime: '2026-09-12 10:00:00', remark: '负责气象站数据监控' },
-    { id: 12, name: '农资仓储专员', code: 'STORAGE_CLERK', status: '已启用', isPublic: '否', count: 3, creator: '仓储科', createTime: '2026-09-10 09:30:00', remark: '负责种子化肥农药出入库管理' },
-  ]);
+  const [systemRoles, setSystemRoles] = useState(INITIAL_SYSTEM_ROLES);
   const [showAddRoleModal, setShowAddRoleModal] = useState(false);
   const [deleteRoleTarget, setDeleteRoleTarget] = useState<any | null>(null);
   const [newRoleForm, setNewRoleForm] = useState({ name: '', key: '', desc: '' });
@@ -11526,6 +11514,18 @@ export default function App() {
               <div className="space-y-4 animate-in fade-in duration-150 font-sans text-xs">
                 <div className="bg-white rounded border border-slate-200/80 shadow-2xs p-4 space-y-4">
                   <div className="font-bold text-slate-800 text-xs border-b border-slate-100 pb-2.5">角色管理</div>
+                  {(() => {
+                      const roleStats = summarizeSystemRoles(systemRoles);
+                      return (
+                        <div className="text-[11px] text-slate-500 bg-slate-50 border border-slate-100 rounded px-2.5 py-1.5">
+                          共 <span className="font-mono font-bold text-slate-700">{roleStats.total}</span> 个角色
+                          · 已启用 <span className="font-mono font-bold text-emerald-600">{roleStats.enabledCount}</span>
+                          · 已禁用 <span className="font-mono font-bold text-rose-500">{roleStats.disabledCount}</span>
+                          · 公开角色 <span className="font-mono font-bold text-slate-700">{roleStats.publicCount}</span>
+                          · 已关联用户合计 <span className="font-mono font-bold text-slate-700">{roleStats.totalUserCount}</span> 人
+                        </div>
+                      );
+                    })()}
                   
                   {/* Top Action Bar */}
                   <div className="flex justify-between items-center flex-wrap gap-3">
@@ -25710,6 +25710,18 @@ export default function App() {
             
             <div className="bg-white rounded border border-slate-200/80 shadow-2xs p-4 space-y-4">
               <div className="font-bold text-slate-800 text-sm border-b border-slate-100 pb-3">角色管理</div>
+              {(() => {
+                      const roleStats = summarizeSystemRoles(systemRoles);
+                      return (
+                        <div className="text-[11px] text-slate-500 bg-slate-50 border border-slate-100 rounded px-2.5 py-1.5">
+                          共 <span className="font-mono font-bold text-slate-700">{roleStats.total}</span> 个角色
+                          · 已启用 <span className="font-mono font-bold text-emerald-600">{roleStats.enabledCount}</span>
+                          · 已禁用 <span className="font-mono font-bold text-rose-500">{roleStats.disabledCount}</span>
+                          · 公开角色 <span className="font-mono font-bold text-slate-700">{roleStats.publicCount}</span>
+                          · 已关联用户合计 <span className="font-mono font-bold text-slate-700">{roleStats.totalUserCount}</span> 人
+                        </div>
+                      );
+                    })()}
               
               {/* Top Action Bar */}
               <div className="flex justify-between items-center flex-wrap gap-3">

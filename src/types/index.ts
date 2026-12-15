@@ -338,3 +338,34 @@ export interface OrganizationStats {
   /** 下属部门数（有上级机构） */
   departmentCount: number;
 }
+
+/** 系统角色相关类型：系统管理「角色管理」页使用 */
+export interface SystemRoleItem {
+  id: number;
+  name: string;
+  /** 角色代码，如 SUPER_ADMIN */
+  code: string;
+  /** 已启用 / 已禁用 */
+  status: string;
+  /** 是否公开角色：是 / 否 */
+  isPublic: string;
+  /** 已关联用户数 */
+  count: number;
+  creator: string;
+  /** 创建时间，如 2026-10-12 14:30:00 */
+  createTime: string;
+  remark: string;
+}
+
+export interface SystemRoleStats {
+  /** 角色总数 */
+  total: number;
+  /** 已启用角色数 */
+  enabledCount: number;
+  /** 已禁用角色数 */
+  disabledCount: number;
+  /** 公开角色数 */
+  publicCount: number;
+  /** 各角色已关联用户数之和 */
+  totalUserCount: number;
+}
