@@ -369,3 +369,37 @@ export interface SystemRoleStats {
   /** 各角色已关联用户数之和 */
   totalUserCount: number;
 }
+
+/** 系统用户相关类型：系统管理「用户管理」页使用 */
+export interface SystemUserItem {
+  id: number;
+  name: string;
+  nickname: string;
+  /** 登录账号 */
+  account: string;
+  /** 男 / 女 */
+  gender: string;
+  phone: string;
+  idCard: string;
+  /** 已启用 / 已禁用 */
+  status: string;
+  address: string;
+  remark: string;
+  /** 所属机构名称 */
+  org: string;
+}
+
+export interface SystemUserStats {
+  /** 用户总数 */
+  total: number;
+  /** 已启用用户数 */
+  enabledCount: number;
+  /** 已禁用用户数 */
+  disabledCount: number;
+  /** 男性用户数 */
+  maleCount: number;
+  /** 女性用户数 */
+  femaleCount: number;
+  /** 用户涉及的机构数（去重） */
+  orgCount: number;
+}

@@ -25,6 +25,7 @@ import { BIG_SCREEN_DEVICE_TYPES, NATIONAL_METRICS, summarizeBigScreenDeviceType
 import { DEVICE_MAINTENANCE, summarizeDeviceMaintenance } from './data/deviceMaintenance';
 import { INITIAL_ORGANIZATIONS, summarizeOrganizations } from './data/organizations';
 import { INITIAL_SYSTEM_ROLES, summarizeSystemRoles } from './data/systemRoles';
+import { INITIAL_SYSTEM_USERS, summarizeSystemUsers } from './data/systemUsers';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -2270,20 +2271,7 @@ export default function App() {
     sort: 1
   });
   const [newOrgForm, setNewOrgForm] = useState({ name: '', parent: '福建省智慧农业研究院 (总部)', leader: '', phone: '', desc: '', count: '10人' });
-  const [systemUsers, setSystemUsers] = useState([
-    { id: 1, name: '张大大', nickname: '神经蛙', account: '1101221301', gender: '男', phone: '15986533321', idCard: '451203199611203214', status: '已启用', address: '福建省福州市鼓楼区温泉支路', remark: '-', org: '示范基地管理部' },
-    { id: 2, name: '李晓明', nickname: '晨光', account: '1101221302', gender: '男', phone: '13955556666', idCard: '350102199003154312', status: '已启用', address: '福建省福州市仓山区上三路', remark: '系统运维员', org: '物联网运维保障部' },
-    { id: 3, name: '王芳', nickname: '芳华', account: '1101221303', gender: '女', phone: '13722223344', idCard: '35018119950520212X', status: '已启用', address: '福建省福州市晋安区鼓山镇', remark: '农艺专家', org: '农艺技术研发部' },
-    { id: 4, name: '赵勇', nickname: '勇者', account: '1101221304', gender: '男', phone: '13633334455', idCard: '440301198812105211', status: '已启用', address: '福建省福州市台江区金融街', remark: '巡检员', org: '水肥智能灌溉中心' },
-    { id: 5, name: '林静', nickname: '静水', account: '1101221305', gender: '女', phone: '13811112233', idCard: '35042519920708342X', status: '已启用', address: '福建省三明市尤溪县西城镇', remark: '-', org: '综合办公室' },
-    { id: 6, name: '刘强', nickname: '强哥', account: '1101221306', gender: '男', phone: '13912345678', idCard: '350121199403221234', status: '已启用', address: '福建省福州市长乐区滨海新城', remark: '管理员', org: '福建省智慧农业研究院 (总部)' },
-    { id: 7, name: '陈建明', nickname: '专家', account: '1101221307', gender: '男', phone: '13888889999', idCard: '350101198010101234', status: '已启用', address: '福建省福州市鼓楼区杨桥西路', remark: '首席农艺', org: '示范基地管理部' },
-    { id: 8, name: '周杰', nickname: '杰伦', account: '1101221308', gender: '男', phone: '13777778888', idCard: '350201199305125678', status: '已启用', address: '福建省厦门市思明区软件园', remark: '技术员', org: '农艺技术研发部' },
-    { id: 9, name: '孙俪', nickname: '百合', account: '1101221309', gender: '女', phone: '13666667777', idCard: '350301199111113456', status: '已启用', address: '福建省泉州市丰泽区刺桐路', remark: '测试员', org: '物联网运维保障部' },
-    { id: 10, name: '吴京', nickname: '战狼', account: '1101221310', gender: '男', phone: '13555556666', idCard: '110101197404031234', status: '已启用', address: '福建省福州市鼓楼区五四路', remark: '特约顾问', org: '福建省智慧农业研究院 (总部)' },
-    { id: 11, name: '郑明', nickname: '明哥', account: '1101221311', gender: '男', phone: '13444445555', idCard: '35010219891204123X', status: '已启用', address: '福建省福州市台江区', remark: '高级工程师', org: '物联网运维保障部' },
-    { id: 12, name: '林娜', nickname: '娜娜', account: '1101221312', gender: '女', phone: '13333334444', idCard: '350181199608123412', status: '已启用', address: '福建省福州市鼓楼区', remark: '数据分析', org: '农艺技术研发部' },
-  ]);
+  const [systemUsers, setSystemUsers] = useState(INITIAL_SYSTEM_USERS);
   const [selectedUserOrgNode, setSelectedUserOrgNode] = useState('福建省智慧农业研究院 (总部)');
   const [showAddUserModal, setShowAddUserModal] = useState(false);
   const [newUserForm, setNewUserForm] = useState({ name: '', nickname: '', account: '', gender: '男', phone: '', idCard: '', address: '', remark: '', org: '综合办公室' });
@@ -11319,6 +11307,19 @@ export default function App() {
                   </div>
 
                   <div className="col-span-9 bg-white rounded border border-slate-200/80 shadow-2xs p-4 space-y-4">
+                    {(() => {
+                      const userStats = summarizeSystemUsers(systemUsers);
+                      return (
+                        <div className="text-[11px] text-slate-500 bg-slate-50 border border-slate-100 rounded px-2.5 py-1.5">
+                          共 <span className="font-mono font-bold text-slate-700">{userStats.total}</span> 位用户
+                          · 已启用 <span className="font-mono font-bold text-emerald-600">{userStats.enabledCount}</span>
+                          · 已禁用 <span className="font-mono font-bold text-rose-500">{userStats.disabledCount}</span>
+                          · 男 <span className="font-mono font-bold text-slate-700">{userStats.maleCount}</span>
+                          · 女 <span className="font-mono font-bold text-slate-700">{userStats.femaleCount}</span>
+                          · 涉及机构 <span className="font-mono font-bold text-slate-700">{userStats.orgCount}</span> 个
+                        </div>
+                      );
+                    })()}
                     {/* 顶部操作与筛选栏 */}
                     <div className="flex justify-between items-center flex-wrap gap-3">
                       <div className="flex items-center gap-2">
@@ -25125,6 +25126,19 @@ export default function App() {
 
               {/* 右侧用户表格与操作区 */}
               <div className="col-span-9 bg-white rounded border border-slate-200/80 shadow-2xs p-4 space-y-4">
+                {(() => {
+                  const userStats = summarizeSystemUsers(systemUsers);
+                  return (
+                    <div className="text-[11px] text-slate-500 bg-slate-50 border border-slate-100 rounded px-2.5 py-1.5">
+                      共 <span className="font-mono font-bold text-slate-700">{userStats.total}</span> 位用户
+                      · 已启用 <span className="font-mono font-bold text-emerald-600">{userStats.enabledCount}</span>
+                      · 已禁用 <span className="font-mono font-bold text-rose-500">{userStats.disabledCount}</span>
+                      · 男 <span className="font-mono font-bold text-slate-700">{userStats.maleCount}</span>
+                      · 女 <span className="font-mono font-bold text-slate-700">{userStats.femaleCount}</span>
+                      · 涉及机构 <span className="font-mono font-bold text-slate-700">{userStats.orgCount}</span> 个
+                    </div>
+                  );
+                })()}
                 {/* 顶部操作与筛选栏 */}
                 <div className="flex justify-between items-center flex-wrap gap-3">
                   <div className="flex items-center gap-2">
