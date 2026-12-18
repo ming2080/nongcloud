@@ -403,3 +403,42 @@ export interface SystemUserStats {
   /** 用户涉及的机构数（去重） */
   orgCount: number;
 }
+
+/** 视频设备相关类型：设备管理「视频设备列表」页使用 */
+export interface VideoDeviceItem {
+  id: string;
+  name: string;
+  /** 设备ID/国际码 */
+  serial: string;
+  /** 设备架构，如 IPC / NVR */
+  architecture: string;
+  /** 设备通道数 */
+  channelCount: number;
+  /** 已激活通道数 */
+  activeChannels: number;
+  /** 协议类型，如 GB28181 */
+  protocol: string;
+  /** 安装部署地址 */
+  address: string;
+  /** 注册时间，如 2026-10-08 18:30:00 */
+  regTime: string;
+  /** 在线 / 离线 */
+  status: string;
+}
+
+export interface VideoDeviceStats {
+  /** 视频设备总数 */
+  total: number;
+  /** 在线设备数 */
+  onlineCount: number;
+  /** 离线设备数 */
+  offlineCount: number;
+  /** IPC 台数 */
+  ipcCount: number;
+  /** NVR 台数 */
+  nvrCount: number;
+  /** 全部设备通道总数 */
+  totalChannels: number;
+  /** 已激活通道总数 */
+  activeChannels: number;
+}
