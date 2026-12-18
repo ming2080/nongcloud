@@ -185,6 +185,10 @@ export interface DeviceTypeStats {
   categories: { name: string; count: number }[];
   /** 各上级类型的类型数，按首次出现顺序 */
   parentTypes: { name: string; count: number }[];
+  /** 各通讯协议的类型数与关联设备数，按类型数从多到少排列 */
+  protocols: { name: string; count: number; deviceCount: number }[];
+  /** 各创建人的类型数，按首次出现顺序 */
+  creators: { name: string; count: number }[];
 }
 
 /** 区域项目排行相关类型：大屏右侧「区域项目排行」面板使用 */

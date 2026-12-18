@@ -303,6 +303,7 @@ export const DeviceTypeManagement: React.FC<DeviceTypeManagementProps> = ({
   const [typeFilterCategory, setTypeFilterCategory] = useState('全部');
   const [typeFilterParent, setTypeFilterParent] = useState('全部');
   const [typeFilterCreator, setTypeFilterCreator] = useState('全部');
+  const [typeFilterProtocol, setTypeFilterProtocol] = useState('全部');
   const [isTypeFilterExpanded, setIsTypeFilterExpanded] = useState(false);
   const [typeTimeSortOrder, setTypeTimeSortOrder] = useState<'desc' | 'asc'>('desc');
 
@@ -458,14 +459,20 @@ export const DeviceTypeManagement: React.FC<DeviceTypeManagementProps> = ({
         const matchCategory = typeFilterCategory === '全部' || dt.category === typeFilterCategory;
         const matchParent = typeFilterParent === '全部' || dt.parentType === typeFilterParent;
         const matchCreator = typeFilterCreator === '全部' || dt.creator === typeFilterCreator;
-        return matchName && matchRemark && matchDate && matchCategory && matchParent && matchCreator;
+        const matchProtocol = typeFilterProtocol === '全部' || (dt.protocol ?? '未标注协议') === typeFilterProtocol;
+        return matchName && matchRemark && matchDate && matchCategory && matchParent && matchCreator && matchProtocol;
       })
       .sort((a, b) => {
         const timeA = new Date(a.createTime).getTime();
         const timeB = new Date(b.createTime).getTime();
         return typeTimeSortOrder === 'desc' ? timeB - timeA : timeA - timeB;
       });
-  }, [deviceTypes, typeFilterName, typeFilterRemark, typeFilterDate, typeFilterCategory, typeFilterParent, typeFilterCreator, typeTimeSortOrder]);
+  }, [deviceTypes, typeFilterName, typeFilterRemark, typeFilterDate, typeFilterCategory, typeFilterParent, typeFilterCreator, typeFilterProtocol, typeTimeSortOrder]);
+
+  const filteredDeviceCount = useMemo(
+    () => filteredDeviceTypes.reduce((sum, dt) => sum + (dt.deviceCount ?? 0), 0),
+    [filteredDeviceTypes],
+  );
 
   // Checkbox handlers for device types
   const isAllTypesSelected = filteredDeviceTypes.length > 0 && selectedTypeIds.length === filteredDeviceTypes.length;
@@ -1103,6 +1110,7 @@ export const DeviceTypeManagement: React.FC<DeviceTypeManagementProps> = ({
                     setTypeFilterCategory('全部');
                     setTypeFilterParent('全部');
                     setTypeFilterCreator('全部');
+                    setTypeFilterProtocol('全部');
                   }}
                   className="px-4 py-1.5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 rounded text-xs transition-colors cursor-pointer"
                 >
@@ -1150,8 +1158,22 @@ export const DeviceTypeManagement: React.FC<DeviceTypeManagementProps> = ({
                     className="h-7 px-2 border border-slate-300 rounded text-xs text-slate-700 bg-white outline-none cursor-pointer"
                   >
                     <option value="全部">全部创建人</option>
-                    <option value="管理员">管理员</option>
-                    <option value="系统内置">系统内置</option>
+                    {deviceTypeStats.creators.map((c) => (
+                      <option key={c.name} value={c.name}>{c.name}（{c.count}）</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span>通讯协议:</span>
+                  <select
+                    value={typeFilterProtocol}
+                    onChange={(e) => setTypeFilterProtocol(e.target.value)}
+                    className="h-7 px-2 border border-slate-300 rounded text-xs text-slate-700 bg-white outline-none cursor-pointer"
+                  >
+                    <option value="全部">全部通讯协议</option>
+                    {deviceTypeStats.protocols.map((pt) => (
+                      <option key={pt.name} value={pt.name}>{pt.name}（{pt.count} 类 · {pt.deviceCount} 台）</option>
+                    ))}
                   </select>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1164,7 +1186,7 @@ export const DeviceTypeManagement: React.FC<DeviceTypeManagementProps> = ({
                     <span>{typeTimeSortOrder === 'desc' ? '近期时间降序 (最新在前)' : '时间升序'}</span>
                   </button>
                 </div>
-                <span className="text-slate-400 text-[11px]">共 {deviceTypeStats.total} 个设备类型 · 启用 {deviceTypeStats.enabled} 个 · 关联设备 {deviceTypeStats.totalDeviceCount} 台，当前筛选 {filteredDeviceTypes.length} 个</span>
+                <span className="text-slate-400 text-[11px]">共 {deviceTypeStats.total} 个设备类型 · 启用 {deviceTypeStats.enabled} 个 · 关联设备 {deviceTypeStats.totalDeviceCount} 台，当前筛选 {filteredDeviceTypes.length} 个（关联设备 {filteredDeviceCount} 台）</span>
               </div>
             )}
           </div>

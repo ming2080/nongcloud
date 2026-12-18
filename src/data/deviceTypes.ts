@@ -227,7 +227,7 @@ export const DEVICE_TYPES: DeviceTypeItem[] = [
   }
 ];
 
-/** 由设备类型清单算出总数、启用数、关联设备总数与各分类/上级类型的计数。 */
+/** 由设备类型清单算出总数、启用数、关联设备总数，以及各分类/上级类型/通讯协议/创建人的计数，供筛选下拉与页头汇总共用。 */
 export function summarizeDeviceTypes(
   deviceTypes: DeviceTypeItem[],
 ): DeviceTypeStats {
@@ -253,5 +253,14 @@ export function summarizeDeviceTypes(
     ),
     categories: countBy((dt) => dt.category ?? '未分类'),
     parentTypes: countBy((dt) => dt.parentType),
+    protocols: countBy((dt) => dt.protocol ?? '未标注协议')
+      .map((g) => ({
+        ...g,
+        deviceCount: deviceTypes
+          .filter((dt) => (dt.protocol ?? '未标注协议') === g.name)
+          .reduce((sum, dt) => sum + (dt.deviceCount ?? 0), 0),
+      }))
+      .sort((a, b) => b.count - a.count || b.deviceCount - a.deviceCount),
+    creators: countBy((dt) => dt.creator),
   };
 }
