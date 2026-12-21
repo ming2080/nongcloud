@@ -446,3 +446,108 @@ export interface VideoDeviceStats {
   /** 已激活通道总数 */
   activeChannels: number;
 }
+
+/** 基础资料相关类型：基础资料管理「作物档案 / 园区资料 / 农资品类 / 人员档案」四页使用 */
+export interface BaseCropItem {
+  id: string;
+  code: string;
+  name: string;
+  /** 作物分类，如 中药材 / 茶叶 / 水果 */
+  category: string;
+  tempRange: string;
+  humidityRange: string;
+  /** 生长周期展示文案，如 1095 天 */
+  growthDays: string;
+  manager: string;
+  createTime: string;
+}
+
+export interface BaseCropStats {
+  /** 作物档案总数 */
+  total: number;
+  /** 当前筛选命中的档案数 */
+  filteredCount: number;
+  /** 档案涉及的作物分类数（去重） */
+  categoryCount: number;
+  /** 档案涉及的负责人人数（去重） */
+  managerCount: number;
+}
+
+export interface BaseFarmItem {
+  id: string;
+  code: string;
+  name: string;
+  /** 园区类型，如 种植示范基地 / 智能大棚园区 */
+  type: string;
+  /** 园区面积展示文案，如 1500 亩 */
+  area: string;
+  plotsCount: string;
+  manager: string;
+  phone: string;
+  address: string;
+  createTime: string;
+}
+
+export interface BaseFarmStats {
+  /** 园区资料总数 */
+  total: number;
+  /** 当前筛选命中的园区数 */
+  filteredCount: number;
+  /** 园区涉及的类型数（去重） */
+  typeCount: number;
+  /** 全部园区面积合计（亩，由面积文案解析） */
+  totalAreaMu: number;
+}
+
+export interface BaseInputItem {
+  id: string;
+  code: string;
+  name: string;
+  /** 农资分类，如 水溶性复合肥 / 生物杀菌剂 */
+  category: string;
+  spec: string;
+  unit: string;
+  /** 保质期展示文案，如 36 个月 */
+  shelfLife: string;
+  safeDays: string;
+  manager: string;
+  createTime: string;
+}
+
+export interface BaseInputStats {
+  /** 农资品类总数 */
+  total: number;
+  /** 当前筛选命中的品类数 */
+  filteredCount: number;
+  /** 品类涉及的分类数（去重） */
+  categoryCount: number;
+  /** 品类涉及的负责人人数（去重） */
+  managerCount: number;
+}
+
+export interface BasePersonnelItem {
+  id: string;
+  empCode: string;
+  name: string;
+  /** 男 / 女 */
+  gender: string;
+  /** 所属部门 */
+  dept: string;
+  post: string;
+  phone: string;
+  area: string;
+  /** 在职等状态 */
+  status: string;
+  createTime: string;
+}
+
+export interface BasePersonnelStats {
+  /** 人员档案总数 */
+  total: number;
+  /** 当前筛选命中的人员数 */
+  filteredCount: number;
+  /** 人员涉及的部门数（去重） */
+  deptCount: number;
+  /** 在职人数 */
+  activeCount: number;
+}

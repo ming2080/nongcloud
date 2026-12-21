@@ -27,6 +27,11 @@ import { INITIAL_ORGANIZATIONS, summarizeOrganizations } from './data/organizati
 import { INITIAL_SYSTEM_ROLES, summarizeSystemRoles } from './data/systemRoles';
 import { INITIAL_SYSTEM_USERS, summarizeSystemUsers } from './data/systemUsers';
 import { INITIAL_VIDEO_DEVICES, summarizeVideoDevices } from './data/videoDevices';
+import { BASE_CATALOG_ALL } from './data/baseCatalog';
+import { INITIAL_BASE_CROPS, baseCropCategoryOptions, filterBaseCrops, summarizeBaseCrops } from './data/baseCrops';
+import { INITIAL_BASE_FARMS, baseFarmTypeOptions, filterBaseFarms, summarizeBaseFarms } from './data/baseFarms';
+import { INITIAL_BASE_INPUTS, baseInputCategoryOptions, filterBaseInputs, summarizeBaseInputs } from './data/baseInputs';
+import { INITIAL_BASE_PERSONNEL, basePersonnelDeptOptions, filterBasePersonnel, summarizeBasePersonnel } from './data/basePersonnel';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -3711,7 +3716,7 @@ export default function App() {
 
   // 基础资料管理 - 作物档案 States
   const [cropSearchName, setCropSearchName] = useState('');
-  const [cropSearchCategory, setCropSearchCategory] = useState('全部');
+  const [cropSearchCategory, setCropSearchCategory] = useState(BASE_CATALOG_ALL);
   const [selectedCropIds, setSelectedCropIds] = useState<string[]>([]);
   const [showCreateCropModal, setShowCreateCropModal] = useState(false);
   const [showEditCropModal, setShowEditCropModal] = useState(false);
@@ -3721,17 +3726,11 @@ export default function App() {
   const [showBatchDeleteCropModal, setShowBatchDeleteCropModal] = useState(false);
   const emptyCropForm = { code: '', name: '', category: '中药材', tempRange: '18-28℃', humidityRange: '60-80%', growthDays: '365', manager: '陈建明', remark: '' };
   const [cropForm, setCropForm] = useState(emptyCropForm);
-  const [baseCropsList, setBaseCropsList] = useState([
-    { id: '1', code: 'CR001', name: '多花黄精', category: '中药材', tempRange: '15 - 28 ℃', humidityRange: '60% - 80%', growthDays: '1095 天', manager: '陈建明', createTime: '2026-10-13 11:20:00' },
-    { id: '2', code: 'CR002', name: '武夷大红袍', category: '茶叶', tempRange: '18 - 25 ℃', humidityRange: '55% - 75%', growthDays: '365 天', manager: '黄立新', createTime: '2026-10-12 16:30:10' },
-    { id: '3', code: 'CR003', name: '阳光玫瑰葡萄', category: '水果', tempRange: '20 - 32 ℃', humidityRange: '50% - 70%', growthDays: '150 天', manager: '张建国', createTime: '2026-10-12 09:15:00' },
-    { id: '4', code: 'CR004', name: '铁皮石斛', category: '中药材', tempRange: '15 - 26 ℃', humidityRange: '70% - 85%', growthDays: '730 天', manager: '魏明华', createTime: '2026-10-11 14:10:25' },
-    { id: '5', code: 'CR005', name: '连栋大棚草莓', category: '水果', tempRange: '15 - 25 ℃', humidityRange: '60% - 75%', growthDays: '120 天', manager: '刘晓梅', createTime: '2026-10-10 10:45:00' },
-  ]);
+  const [baseCropsList, setBaseCropsList] = useState(INITIAL_BASE_CROPS);
 
   // 基础资料管理 - 园区资料 States
   const [farmSearchName, setFarmSearchName] = useState('');
-  const [farmSearchType, setFarmSearchType] = useState('全部');
+  const [farmSearchType, setFarmSearchType] = useState(BASE_CATALOG_ALL);
   const [selectedFarmIds, setSelectedFarmIds] = useState<string[]>([]);
   const [showCreateFarmModal, setShowCreateFarmModal] = useState(false);
   const [showEditFarmModal, setShowEditFarmModal] = useState(false);
@@ -3741,16 +3740,11 @@ export default function App() {
   const [showBatchDeleteFarmModal, setShowBatchDeleteFarmModal] = useState(false);
   const emptyFarmForm = { code: '', name: '', type: '种植示范基地', area: '500', plotsCount: '5', manager: '黄立新', phone: '138****6688', address: '福建省南平市' };
   const [farmForm, setFarmForm] = useState(emptyFarmForm);
-  const [baseFarmsList, setBaseFarmsList] = useState([
-    { id: '1', code: 'FM001', name: '武夷山生态茶园核心示范区', type: '露地生态茶园', area: '1500 亩', plotsCount: '12 个地块', manager: '黄立新', phone: '138****6688', address: '福建省南平市武夷山市星村镇', createTime: '2026-10-13 09:10:00' },
-    { id: '2', code: 'FM002', name: '建瓯多花黄精数字化种植基地', type: '种植示范基地', area: '800 亩', plotsCount: '8 个地块', manager: '陈建明', phone: '139****1122', address: '福建省南平市建瓯市川石乡', createTime: '2026-10-12 15:40:00' },
-    { id: '3', code: 'FM003', name: '现代智慧设施温室大棚园区', type: '智能大棚园区', area: '350 亩', plotsCount: '16 个温室', manager: '魏明华', phone: '137****5566', address: '福建省福州市闽侯县竹岐乡', createTime: '2026-10-11 11:20:00' },
-    { id: '4', code: 'FM004', name: '闽台农业融合科研育种中心', type: '科研育种中心', area: '200 亩', plotsCount: '6 个试验地', manager: '郭志强', phone: '136****9988', address: '福建省厦门市同安区五显镇', createTime: '2026-10-10 16:15:00' },
-  ]);
+  const [baseFarmsList, setBaseFarmsList] = useState(INITIAL_BASE_FARMS);
 
   // 基础资料管理 - 农资品类 States
   const [inputSearchName, setInputSearchName] = useState('');
-  const [inputSearchCategory, setInputSearchCategory] = useState('全部');
+  const [inputSearchCategory, setInputSearchCategory] = useState(BASE_CATALOG_ALL);
   const [selectedInputIds, setSelectedInputIds] = useState<string[]>([]);
   const [showCreateInputModal, setShowCreateInputModal] = useState(false);
   const [showEditInputModal, setShowEditInputModal] = useState(false);
@@ -3760,16 +3754,11 @@ export default function App() {
   const [showBatchDeleteInputModal, setShowBatchDeleteInputModal] = useState(false);
   const emptyInputForm = { code: '', name: '', category: '水溶性复合肥', spec: '25kg/袋', unit: '袋', shelfLife: '36', safeDays: '7', manager: '钱晓霞' };
   const [inputForm, setInputForm] = useState(emptyInputForm);
-  const [baseInputsList, setBaseInputsList] = useState([
-    { id: '1', code: 'INP001', name: '高纯度三元水溶复合肥 (20-20-20)', category: '水溶性复合肥', spec: '25kg/袋', unit: '袋', shelfLife: '36 个月', safeDays: '7 天', manager: '钱晓霞', createTime: '2026-10-13 14:00:00' },
-    { id: '2', code: 'INP002', name: '枯草芽孢杆菌生物高效杀菌剂', category: '生物杀菌剂', spec: '500ml/瓶', unit: '瓶', shelfLife: '24 个月', safeDays: '3 天', manager: '郭海涛', createTime: '2026-10-12 10:30:00' },
-    { id: '3', code: 'INP003', name: '矿物源高活性黄腐酸钾', category: '有机基质/土壤改良', spec: '10kg/包', unit: '包', shelfLife: '36 个月', safeDays: '0 天', manager: '许伟国', createTime: '2026-10-11 17:20:00' },
-    { id: '4', code: 'INP004', name: '阳光玫瑰专用微量元素叶面营养液', category: '调节剂/营养液', spec: '1000ml/瓶', unit: '瓶', shelfLife: '24 个月', safeDays: '5 天', manager: '张国华', createTime: '2026-10-10 13:10:00' },
-  ]);
+  const [baseInputsList, setBaseInputsList] = useState(INITIAL_BASE_INPUTS);
 
   // 基础资料管理 - 人员档案 States
   const [personnelSearchName, setPersonnelSearchName] = useState('');
-  const [personnelSearchDept, setPersonnelSearchDept] = useState('全部');
+  const [personnelSearchDept, setPersonnelSearchDept] = useState(BASE_CATALOG_ALL);
   const [selectedPersonnelIds, setSelectedPersonnelIds] = useState<string[]>([]);
   const [showCreatePersonnelModal, setShowCreatePersonnelModal] = useState(false);
   const [showEditPersonnelModal, setShowEditPersonnelModal] = useState(false);
@@ -3779,13 +3768,21 @@ export default function App() {
   const [showBatchDeletePersonnelModal, setShowBatchDeletePersonnelModal] = useState(false);
   const emptyPersonnelForm = { empCode: '', name: '', gender: '男', dept: '农艺技术部', post: '农艺专家', phone: '139****1122', area: '多花黄精1号地块', status: '在职' };
   const [personnelForm, setPersonnelForm] = useState(emptyPersonnelForm);
-  const [basePersonnelList, setBasePersonnelList] = useState([
-    { id: '1', empCode: 'EMP001', name: '陈建明', gender: '男', dept: '农艺技术部', post: '首席农艺专家', phone: '139****1122', area: '多花黄精1号地块、2号地块', status: '在职', createTime: '2026-10-13 08:30:00' },
-    { id: '2', empCode: 'EMP002', name: '黄立新', gender: '男', dept: '示范基地管理部', post: '园区生产主管', phone: '138****6688', area: '武夷山大红袍茶园核心区', status: '在职', createTime: '2026-10-12 11:00:00' },
-    { id: '3', empCode: 'EMP003', name: '魏明华', gender: '男', dept: '物联网运维部', post: '硬件智控工程师', phone: '137****5566', area: '全园区传感器与网关终端', status: '在职', createTime: '2026-10-11 09:15:00' },
-    { id: '4', empCode: 'EMP004', name: '郭志强', gender: '男', dept: '智能温室作业队', post: '设施温室组长', phone: '136****9988', area: '现代蔬菜示范园1-4号棚', status: '在职', createTime: '2026-10-10 14:20:00' },
-    { id: '5', empCode: 'EMP005', name: '许玲霞', gender: '女', dept: '农艺技术部', post: '植物保护研究员', phone: '150****6623', area: '苗木组培与病虫害防控区', status: '在职', createTime: '2026-10-09 16:05:00' },
-  ]);
+  const [basePersonnelList, setBasePersonnelList] = useState(INITIAL_BASE_PERSONNEL);
+
+  // 基础资料四页筛选与汇总联动：选项、命中清单与统计均由当前清单实时推导
+  const filteredBaseCrops = filterBaseCrops(baseCropsList, cropSearchName, cropSearchCategory);
+  const baseCropStats = summarizeBaseCrops(baseCropsList, filteredBaseCrops);
+  const cropCategoryOptions = baseCropCategoryOptions(baseCropsList);
+  const filteredBaseFarms = filterBaseFarms(baseFarmsList, farmSearchName, farmSearchType);
+  const baseFarmStats = summarizeBaseFarms(baseFarmsList, filteredBaseFarms);
+  const farmTypeOptions = baseFarmTypeOptions(baseFarmsList);
+  const filteredBaseInputs = filterBaseInputs(baseInputsList, inputSearchName, inputSearchCategory);
+  const baseInputStats = summarizeBaseInputs(baseInputsList, filteredBaseInputs);
+  const inputCategoryOptions = baseInputCategoryOptions(baseInputsList);
+  const filteredBasePersonnel = filterBasePersonnel(basePersonnelList, personnelSearchName, personnelSearchDept);
+  const basePersonnelStats = summarizeBasePersonnel(basePersonnelList, filteredBasePersonnel);
+  const personnelDeptOptions = basePersonnelDeptOptions(basePersonnelList);
 
   const [taskTypeForm, setTaskTypeForm] = useState({
     name: '',
@@ -21827,6 +21824,7 @@ export default function App() {
                 <strong className="text-slate-700 font-bold">作物档案</strong>
               </div>
               <h2 className="text-base font-bold text-slate-800 mt-2">作物档案</h2>
+              <p className="text-xs text-slate-500 mt-1">共 {baseCropStats.total} 份档案 · 筛选命中 {baseCropStats.filteredCount} 份 · 涉及 {baseCropStats.categoryCount} 个分类 · {baseCropStats.managerCount} 位负责人</p>
             </div>
 
             {/* Top Search Card */}
@@ -21849,18 +21847,16 @@ export default function App() {
                     onChange={(e) => setCropSearchCategory(e.target.value)}
                     className="bg-white border border-slate-300 rounded px-3 py-1 text-xs text-slate-700 w-48 focus:outline-none focus:border-blue-500 cursor-pointer"
                   >
-                    <option value="全部">全部</option>
-                    <option value="中药材">中药材</option>
-                    <option value="茶叶">茶叶</option>
-                    <option value="水果">水果</option>
-                    <option value="蔬菜">蔬菜</option>
-                    <option value="粮油">粮油</option>
+                    <option value={BASE_CATALOG_ALL}>{BASE_CATALOG_ALL}</option>
+                    {cropCategoryOptions.map((category) => (
+                      <option key={category} value={category}>{category}</option>
+                    ))}
                   </select>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <button 
-                  onClick={() => { setCropSearchName(''); setCropSearchCategory('全部'); }}
+                  onClick={() => { setCropSearchName(''); setCropSearchCategory(BASE_CATALOG_ALL); }}
                   className="px-4 py-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs cursor-pointer"
                 >
                   重置
@@ -21927,12 +21923,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {baseCropsList
-                      .filter(item => {
-                        if (cropSearchName && !item.name.includes(cropSearchName)) return false;
-                        if (cropSearchCategory !== '全部' && item.category !== cropSearchCategory) return false;
-                        return true;
-                      })
+                    {[...filteredBaseCrops]
                       .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
                       .map((item, index) => (
                         <tr key={item.id} className="hover:bg-slate-50 transition-colors">
@@ -21971,9 +21962,9 @@ export default function App() {
                           </td>
                         </tr>
                       ))}
-                    {Array.from({ length: Math.max(0, 10 - baseCropsList.length) }).map((_, idx) => (
+                    {Array.from({ length: Math.max(0, 10 - filteredBaseCrops.length) }).map((_, idx) => (
                       <tr key={`empty-crop-${idx}`} className="h-9">
-                        <td className="p-3"></td><td className="p-3 text-center font-mono text-slate-400">{baseCropsList.length + idx + 1}</td>
+                        <td className="p-3"></td><td className="p-3 text-center font-mono text-slate-400">{filteredBaseCrops.length + idx + 1}</td>
                         <td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td>
                         <td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td>
                       </tr>
@@ -21989,6 +21980,7 @@ export default function App() {
                   <button className="px-2.5 py-1 bg-[#1890ff] text-white rounded font-bold">1</button>
                   <button className="px-2.5 py-1 bg-white border border-slate-300 rounded text-slate-600 hover:bg-slate-50 cursor-pointer">&gt;</button>
                 </div>
+                <span>共 {baseCropStats.total} 条 · 筛选后 {baseCropStats.filteredCount} 条</span>
                 <select className="bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700">
                   <option value="10">10条/页</option>
                   <option value="20">20条/页</option>
@@ -22006,6 +21998,7 @@ export default function App() {
                 <span>智慧农业平台</span><span>/</span><span>基础资料管理</span><span>/</span><strong className="text-slate-700 font-bold">园区资料</strong>
               </div>
               <h2 className="text-base font-bold text-slate-800 mt-2">园区资料</h2>
+              <p className="text-xs text-slate-500 mt-1">共 {baseFarmStats.total} 个园区 · 筛选命中 {baseFarmStats.filteredCount} 个 · 涉及 {baseFarmStats.typeCount} 种类型 · 面积合计 {baseFarmStats.totalAreaMu} 亩</p>
             </div>
 
             <div className="bg-white p-4 rounded border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-4">
@@ -22027,16 +22020,15 @@ export default function App() {
                     onChange={(e) => setFarmSearchType(e.target.value)}
                     className="bg-white border border-slate-300 rounded px-3 py-1 text-xs text-slate-700 w-48 focus:outline-none focus:border-blue-500 cursor-pointer"
                   >
-                    <option value="全部">全部</option>
-                    <option value="露地生态茶园">露地生态茶园</option>
-                    <option value="种植示范基地">种植示范基地</option>
-                    <option value="智能大棚园区">智能大棚园区</option>
-                    <option value="科研育种中心">科研育种中心</option>
+                    <option value={BASE_CATALOG_ALL}>{BASE_CATALOG_ALL}</option>
+                    {farmTypeOptions.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
                   </select>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={() => { setFarmSearchName(''); setFarmSearchType('全部'); }} className="px-4 py-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs cursor-pointer">重置</button>
+                <button onClick={() => { setFarmSearchName(''); setFarmSearchType(BASE_CATALOG_ALL); }} className="px-4 py-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs cursor-pointer">重置</button>
                 <button onClick={() => alert('查询园区资料成功')} className="px-4 py-1 bg-[#1890ff] hover:bg-blue-600 text-white rounded text-xs cursor-pointer font-medium shadow-2xs">查询</button>
                 <button onClick={() => alert('展开更多筛选')} className="text-[#1890ff] hover:underline text-xs ml-1 cursor-pointer font-medium">展开 ∨</button>
               </div>
@@ -22074,12 +22066,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {baseFarmsList
-                      .filter(item => {
-                        if (farmSearchName && !item.name.includes(farmSearchName)) return false;
-                        if (farmSearchType !== '全部' && item.type !== farmSearchType) return false;
-                        return true;
-                      })
+                    {[...filteredBaseFarms]
                       .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
                       .map((item, index) => (
                         <tr key={item.id} className="hover:bg-slate-50 transition-colors">
@@ -22104,9 +22091,9 @@ export default function App() {
                           </td>
                         </tr>
                       ))}
-                    {Array.from({ length: Math.max(0, 10 - baseFarmsList.length) }).map((_, idx) => (
+                    {Array.from({ length: Math.max(0, 10 - filteredBaseFarms.length) }).map((_, idx) => (
                       <tr key={`empty-farm-${idx}`} className="h-9">
-                        <td className="p-3"></td><td className="p-3 text-center font-mono text-slate-400">{baseFarmsList.length + idx + 1}</td>
+                        <td className="p-3"></td><td className="p-3 text-center font-mono text-slate-400">{filteredBaseFarms.length + idx + 1}</td>
                         <td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td>
                         <td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td>
                       </tr>
@@ -22121,6 +22108,7 @@ export default function App() {
                   <button className="px-2.5 py-1 bg-[#1890ff] text-white rounded font-bold">1</button>
                   <button className="px-2.5 py-1 bg-white border border-slate-300 rounded text-slate-600 hover:bg-slate-50 cursor-pointer">&gt;</button>
                 </div>
+                <span>共 {baseFarmStats.total} 条 · 筛选后 {baseFarmStats.filteredCount} 条</span>
                 <select className="bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700"><option value="10">10条/页</option></select>
               </div>
             </div>
@@ -22135,6 +22123,7 @@ export default function App() {
                 <span>智慧农业平台</span><span>/</span><span>基础资料管理</span><span>/</span><strong className="text-slate-700 font-bold">农资品类</strong>
               </div>
               <h2 className="text-base font-bold text-slate-800 mt-2">农资品类</h2>
+              <p className="text-xs text-slate-500 mt-1">共 {baseInputStats.total} 个品类 · 筛选命中 {baseInputStats.filteredCount} 个 · 涉及 {baseInputStats.categoryCount} 个分类 · {baseInputStats.managerCount} 位负责人</p>
             </div>
 
             <div className="bg-white p-4 rounded border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-4">
@@ -22156,16 +22145,15 @@ export default function App() {
                     onChange={(e) => setInputSearchCategory(e.target.value)}
                     className="bg-white border border-slate-300 rounded px-3 py-1 text-xs text-slate-700 w-48 focus:outline-none focus:border-blue-500 cursor-pointer"
                   >
-                    <option value="全部">全部</option>
-                    <option value="水溶性复合肥">水溶性复合肥</option>
-                    <option value="生物杀菌剂">生物杀菌剂</option>
-                    <option value="有机基质/土壤改良">有机基质/土壤改良</option>
-                    <option value="调节剂/营养液">调节剂/营养液</option>
+                    <option value={BASE_CATALOG_ALL}>{BASE_CATALOG_ALL}</option>
+                    {inputCategoryOptions.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
                   </select>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={() => { setInputSearchName(''); setInputSearchCategory('全部'); }} className="px-4 py-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs cursor-pointer">重置</button>
+                <button onClick={() => { setInputSearchName(''); setInputSearchCategory(BASE_CATALOG_ALL); }} className="px-4 py-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs cursor-pointer">重置</button>
                 <button onClick={() => alert('查询农资品类成功')} className="px-4 py-1 bg-[#1890ff] hover:bg-blue-600 text-white rounded text-xs cursor-pointer font-medium shadow-2xs">查询</button>
                 <button onClick={() => alert('展开更多筛选')} className="text-[#1890ff] hover:underline text-xs ml-1 cursor-pointer font-medium">展开 ∨</button>
               </div>
@@ -22203,12 +22191,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {baseInputsList
-                      .filter(item => {
-                        if (inputSearchName && !item.name.includes(inputSearchName)) return false;
-                        if (inputSearchCategory !== '全部' && item.category !== inputSearchCategory) return false;
-                        return true;
-                      })
+                    {[...filteredBaseInputs]
                       .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
                       .map((item, index) => (
                         <tr key={item.id} className="hover:bg-slate-50 transition-colors">
@@ -22233,9 +22216,9 @@ export default function App() {
                           </td>
                         </tr>
                       ))}
-                    {Array.from({ length: Math.max(0, 10 - baseInputsList.length) }).map((_, idx) => (
+                    {Array.from({ length: Math.max(0, 10 - filteredBaseInputs.length) }).map((_, idx) => (
                       <tr key={`empty-input-${idx}`} className="h-9">
-                        <td className="p-3"></td><td className="p-3 text-center font-mono text-slate-400">{baseInputsList.length + idx + 1}</td>
+                        <td className="p-3"></td><td className="p-3 text-center font-mono text-slate-400">{filteredBaseInputs.length + idx + 1}</td>
                         <td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td>
                         <td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td>
                       </tr>
@@ -22250,6 +22233,7 @@ export default function App() {
                   <button className="px-2.5 py-1 bg-[#1890ff] text-white rounded font-bold">1</button>
                   <button className="px-2.5 py-1 bg-white border border-slate-300 rounded text-slate-600 hover:bg-slate-50 cursor-pointer">&gt;</button>
                 </div>
+                <span>共 {baseInputStats.total} 条 · 筛选后 {baseInputStats.filteredCount} 条</span>
                 <select className="bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700"><option value="10">10条/页</option></select>
               </div>
             </div>
@@ -22264,6 +22248,7 @@ export default function App() {
                 <span>智慧农业平台</span><span>/</span><span>基础资料管理</span><span>/</span><strong className="text-slate-700 font-bold">人员档案</strong>
               </div>
               <h2 className="text-base font-bold text-slate-800 mt-2">人员档案</h2>
+              <p className="text-xs text-slate-500 mt-1">共 {basePersonnelStats.total} 人 · 筛选命中 {basePersonnelStats.filteredCount} 人 · 涉及 {basePersonnelStats.deptCount} 个部门 · 在职 {basePersonnelStats.activeCount} 人</p>
             </div>
 
             <div className="bg-white p-4 rounded border border-slate-200/80 shadow-2xs flex flex-wrap items-center justify-between gap-4">
@@ -22285,16 +22270,15 @@ export default function App() {
                     onChange={(e) => setPersonnelSearchDept(e.target.value)}
                     className="bg-white border border-slate-300 rounded px-3 py-1 text-xs text-slate-700 w-48 focus:outline-none focus:border-blue-500 cursor-pointer"
                   >
-                    <option value="全部">全部</option>
-                    <option value="农艺技术部">农艺技术部</option>
-                    <option value="示范基地管理部">示范基地管理部</option>
-                    <option value="物联网运维部">物联网运维部</option>
-                    <option value="智能温室作业队">智能温室作业队</option>
+                    <option value={BASE_CATALOG_ALL}>{BASE_CATALOG_ALL}</option>
+                    {personnelDeptOptions.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
                   </select>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={() => { setPersonnelSearchName(''); setPersonnelSearchDept('全部'); }} className="px-4 py-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs cursor-pointer">重置</button>
+                <button onClick={() => { setPersonnelSearchName(''); setPersonnelSearchDept(BASE_CATALOG_ALL); }} className="px-4 py-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded text-xs cursor-pointer">重置</button>
                 <button onClick={() => alert('查询人员档案成功')} className="px-4 py-1 bg-[#1890ff] hover:bg-blue-600 text-white rounded text-xs cursor-pointer font-medium shadow-2xs">查询</button>
                 <button onClick={() => alert('展开更多筛选')} className="text-[#1890ff] hover:underline text-xs ml-1 cursor-pointer font-medium">展开 ∨</button>
               </div>
@@ -22332,12 +22316,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {basePersonnelList
-                      .filter(item => {
-                        if (personnelSearchName && !item.name.includes(personnelSearchName)) return false;
-                        if (personnelSearchDept !== '全部' && item.dept !== personnelSearchDept) return false;
-                        return true;
-                      })
+                    {[...filteredBasePersonnel]
                       .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
                       .map((item, index) => (
                         <tr key={item.id} className="hover:bg-slate-50 transition-colors">
@@ -22366,9 +22345,9 @@ export default function App() {
                           </td>
                         </tr>
                       ))}
-                    {Array.from({ length: Math.max(0, 10 - basePersonnelList.length) }).map((_, idx) => (
+                    {Array.from({ length: Math.max(0, 10 - filteredBasePersonnel.length) }).map((_, idx) => (
                       <tr key={`empty-personnel-${idx}`} className="h-9">
-                        <td className="p-3"></td><td className="p-3 text-center font-mono text-slate-400">{basePersonnelList.length + idx + 1}</td>
+                        <td className="p-3"></td><td className="p-3 text-center font-mono text-slate-400">{filteredBasePersonnel.length + idx + 1}</td>
                         <td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td>
                         <td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td><td className="p-3"></td>
                       </tr>
@@ -22383,6 +22362,7 @@ export default function App() {
                   <button className="px-2.5 py-1 bg-[#1890ff] text-white rounded font-bold">1</button>
                   <button className="px-2.5 py-1 bg-white border border-slate-300 rounded text-slate-600 hover:bg-slate-50 cursor-pointer">&gt;</button>
                 </div>
+                <span>共 {basePersonnelStats.total} 条 · 筛选后 {basePersonnelStats.filteredCount} 条</span>
                 <select className="bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700"><option value="10">10条/页</option></select>
               </div>
             </div>
@@ -37474,7 +37454,7 @@ export default function App() {
                   setBaseCropsList([{ id: `${Date.now()}`, code: cropForm.code || `CR00${baseCropsList.length + 1}`, name: cropForm.name, category: cropForm.category, tempRange: cropForm.tempRange, humidityRange: cropForm.humidityRange, growthDays: cropForm.growthDays.includes('天') ? cropForm.growthDays : `${cropForm.growthDays} 天`, manager: cropForm.manager || '陈建明', createTime: '2026-10-13 18:20:00' }, ...baseCropsList]);
                   alert('新建作物档案成功！');
                 } else if (showEditCropModal && editingCropItem) {
-                  setBaseCropsList(baseCropsList.map(c => c.id === editingCropItem.id ? { ...c, ...cropForm } : c));
+                  setBaseCropsList(baseCropsList.map(c => c.id === editingCropItem.id ? { ...c, code: cropForm.code, name: cropForm.name, category: cropForm.category, tempRange: cropForm.tempRange, humidityRange: cropForm.humidityRange, growthDays: cropForm.growthDays, manager: cropForm.manager } : c));
                   alert('编辑作物档案成功！');
                 }
                 setShowCreateCropModal(false); setShowEditCropModal(false);
