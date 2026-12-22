@@ -32,6 +32,8 @@ import { INITIAL_BASE_CROPS, baseCropCategoryOptions, filterBaseCrops, summarize
 import { INITIAL_BASE_FARMS, baseFarmTypeOptions, filterBaseFarms, summarizeBaseFarms } from './data/baseFarms';
 import { INITIAL_BASE_INPUTS, baseInputCategoryOptions, filterBaseInputs, summarizeBaseInputs } from './data/baseInputs';
 import { INITIAL_BASE_PERSONNEL, basePersonnelDeptOptions, filterBasePersonnel, summarizeBasePersonnel } from './data/basePersonnel';
+import { INITIAL_ALARM_TYPES, alarmTypeStatusOptions, filterAlarmTypes, summarizeAlarmTypes } from './data/alarmTypes';
+import { INITIAL_ALARM_SETTINGS, alarmSettingTypeOptions, filterAlarmSettings, summarizeAlarmSettings } from './data/alarmSettings';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -3535,18 +3537,7 @@ export default function App() {
 
   const [alarmSettingForm, setAlarmSettingForm] = useState(emptyAlarmSettingForm);
 
-  const [alarmSettingsList, setAlarmSettingsList] = useState([
-    { id: '1', name: '1号大棚育苗温室空气超温报警', type: '高于阈值', scopeType: '设备类型', pushMethod: '平台消息、微信', pushMechanism: '仅推送一次', recipients: '陈建明、魏明华、刘晓梅', status: '启用', creator: '陈建明', createTime: '2026-10-13 09:15:22' },
-    { id: '2', name: '武夷山茶园主干管网压力上限保护', type: '高于阈值', scopeType: '设备', pushMethod: '微信、短信', pushMechanism: '间隔30分钟推送', recipients: '黄立新、张建国、郭志强', status: '启用', creator: '黄立新', createTime: '2026-10-12 16:40:10' },
-    { id: '3', name: '多花黄精示范基地土壤湿度偏低预警', type: '低于阈值', scopeType: '设备类型', pushMethod: '微信、短信、电话', pushMechanism: '间隔15分钟推送', recipients: '王海峰、许玲霞、郑金生', status: '启用', creator: '陈建明', createTime: '2026-10-12 11:20:05' },
-    { id: '4', name: '水肥一体机肥液pH酸碱度异常', type: '低于阈值', scopeType: '设备', pushMethod: '平台消息、微信', pushMechanism: '间隔30分钟推送', recipients: '钱晓霞、魏明华、方国平', status: '停用', creator: '魏明华', createTime: '2026-10-11 14:05:30' },
-    { id: '5', name: '离心泵变频器电机过载与干运转', type: '设备故障', scopeType: '设备', pushMethod: '微信、短信、电话', pushMechanism: '立即且连续推送', recipients: '郭志强、邓永胜、陈建明', status: '启用', creator: '黄立新', createTime: '2026-10-11 08:30:15' },
-    { id: '6', name: '植保无人机多光谱基站电池低压', type: '电量过低', scopeType: '设备类型', pushMethod: '平台消息、微信', pushMechanism: '仅推送一次', recipients: '许玲霞、张建国', status: '启用', creator: '魏明华', createTime: '2026-10-10 17:12:40' },
-    { id: '7', name: '连栋温室外遮阳网限位堵转告警', type: '设备故障', scopeType: '设备', pushMethod: '微信、短信', pushMechanism: '间隔20分钟推送', recipients: '刘晓梅、邓永胜', status: '启用', creator: '陈建明', createTime: '2026-10-10 10:25:00' },
-    { id: '8', name: '气象网关4G心跳包通信中断掉线', type: '通信中断', scopeType: '设备类型', pushMethod: '平台消息、短信', pushMechanism: '间隔10分钟推送', recipients: '黄立新、王海峰', status: '停用', creator: '黄立新', createTime: '2026-10-09 15:50:18' },
-    { id: '9', name: '水肥罐液位下限缺液干烧保护', type: '低于阈值', scopeType: '设备', pushMethod: '微信、短信、电话', pushMechanism: '立即且连续推送', recipients: '陈建明、王海峰', status: '启用', creator: '陈建明', createTime: '2026-10-09 11:15:30' },
-    { id: '10', name: '日光温室二氧化碳浓度偏低预警', type: '低于阈值', scopeType: '设备类型', pushMethod: '平台消息、微信', pushMechanism: '间隔30分钟推送', recipients: '钱晓霞、魏明华', status: '启用', creator: '钱晓霞', createTime: '2026-10-08 14:40:00' },
-  ]);
+  const [alarmSettingsList, setAlarmSettingsList] = useState(INITIAL_ALARM_SETTINGS);
 
   // Alarm Types State (警报类型 - Matching screenshot image.png 1:1)
   const [alarmTypeSearchName, setAlarmTypeSearchName] = useState('');
@@ -3569,18 +3560,7 @@ export default function App() {
 
   const [alarmTypeForm, setAlarmTypeForm] = useState(emptyAlarmTypeForm);
 
-  const [alarmTypesList, setAlarmTypesList] = useState([
-    { id: '1', name: '管网超压告警', code: '0001', desc: '智慧灌溉主干管网压力超过安全上限阀值', status: '启用', creator: '陈建明', createTime: '2026-10-13 10:15:30' },
-    { id: '2', name: '土壤干旱缺水预警', code: '0002', desc: '作物根系土层土壤含水量低于警戒极值', status: '启用', creator: '魏明华', createTime: '2026-10-12 16:45:10' },
-    { id: '3', name: '数据超过阈值', code: '0003', desc: '环境温度、湿度或光照传感器检测数值越界', status: '停用', creator: '李四', createTime: '2026-10-12 14:00:13' },
-    { id: '4', name: '温室高温超温保护', code: '0004', desc: '育苗大棚及连栋温室环境温度超过35℃上限', status: '启用', creator: '黄立新', createTime: '2026-10-12 11:20:00' },
-    { id: '5', name: '肥液pH/EC偏离告警', code: '0005', desc: '水肥一体机母液池pH值或EC电导率指标超出设定范围', status: '启用', creator: '张建国', createTime: '2026-10-11 15:30:25' },
-    { id: '6', name: '设备电量过低警告', code: '0006', desc: '野外无线网关及植保无人机地面站电池电压低于20%', status: '启用', creator: '郭志强', createTime: '2026-10-11 09:10:15' },
-    { id: '7', name: '设备故障', code: '0007', desc: '终端硬件传感器脱落、短路或执行机构故障', status: '启用', creator: '张三', createTime: '2026-10-10 16:00:00' },
-    { id: '8', name: '通信心跳中断掉线', code: '0008', desc: '终端节点连续3个心跳周期无数据上报，离线告警', status: '停用', creator: '刘晓梅', createTime: '2026-10-10 14:05:40' },
-    { id: '9', name: '电机过载与干运转保护', code: '0009', desc: '水泵离心泵变频器电流超标或管道缺水干运转', status: '启用', creator: '王海峰', createTime: '2026-10-09 16:20:00' },
-    { id: '10', name: '遮阳与通风机械堵转', code: '0010', desc: '连栋温室电动卷膜机或外遮阳网电磁继电器吸合阻碍', status: '启用', creator: '许玲霞', createTime: '2026-10-08 11:00:00' },
-  ]);
+  const [alarmTypesList, setAlarmTypesList] = useState(INITIAL_ALARM_TYPES);
 
   // 基础资料管理 - 商品类型 States (Matching screenshot image.png 1:1)
   const [productTypeSearchCode, setProductTypeSearchCode] = useState('');
@@ -3783,6 +3763,14 @@ export default function App() {
   const filteredBasePersonnel = filterBasePersonnel(basePersonnelList, personnelSearchName, personnelSearchDept);
   const basePersonnelStats = summarizeBasePersonnel(basePersonnelList, filteredBasePersonnel);
   const personnelDeptOptions = basePersonnelDeptOptions(basePersonnelList);
+
+  // 警报类型与警报设置两页筛选与汇总联动：选项、命中清单与统计均由当前清单实时推导
+  const filteredAlarmTypes = filterAlarmTypes(alarmTypesList, alarmTypeSearchName, alarmTypeSearchOption);
+  const alarmTypeStats = summarizeAlarmTypes(alarmTypesList, filteredAlarmTypes);
+  const alarmTypeStatusOptionList = alarmTypeStatusOptions(alarmTypesList);
+  const filteredAlarmSettings = filterAlarmSettings(alarmSettingsList, alarmSettingSearchName, alarmSettingSearchType);
+  const alarmSettingStats = summarizeAlarmSettings(alarmSettingsList, filteredAlarmSettings);
+  const alarmSettingTypeOptionList = alarmSettingTypeOptions(alarmSettingsList);
 
   const [taskTypeForm, setTaskTypeForm] = useState({
     name: '',
@@ -20171,6 +20159,7 @@ export default function App() {
                 <strong className="text-slate-700 font-bold">日志管理</strong>
               </div>
               <h2 className="text-base font-bold text-slate-800 mt-2">警报设置</h2>
+              <p className="text-xs text-slate-500 mt-1">共 {alarmSettingStats.total} 条设置 · 筛选命中 {alarmSettingStats.filteredCount} 条 · 启用中 {alarmSettingStats.enabledCount} 条 · 涉及 {alarmSettingStats.typeCount} 种警报类型</p>
             </div>
 
             {/* Top Filter Search Card matching screenshot image.png 1:1 */}
@@ -20198,8 +20187,9 @@ export default function App() {
                       className="w-48 bg-white border border-slate-300 rounded pl-2.5 pr-8 py-1 text-xs text-slate-400 focus:outline-none focus:border-blue-500 appearance-none cursor-pointer"
                     >
                       <option value="全部" className="text-slate-700">请选择</option>
-                      <option value="警报类型1" className="text-slate-700">警报类型1</option>
-                      <option value="警报类型2" className="text-slate-700">警报类型2</option>
+                      {alarmSettingTypeOptionList.map((type) => (
+                        <option key={type} value={type} className="text-slate-700">{type}</option>
+                      ))}
                     </select>
                     <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">∨</span>
                   </div>
@@ -20314,12 +20304,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {alarmSettingsList
-                      .filter(item => {
-                        if (alarmSettingSearchName && !item.name.includes(alarmSettingSearchName)) return false;
-                        if (alarmSettingSearchType !== '全部' && item.type !== alarmSettingSearchType) return false;
-                        return true;
-                      })
+                    {filteredAlarmSettings
                       .map((item, index) => {
                         return (
                           <tr key={item.id} className="hover:bg-slate-50 transition-colors">
@@ -20484,6 +20469,7 @@ export default function App() {
                 <strong className="text-slate-700 font-bold">生产管理</strong>
               </div>
               <h2 className="text-base font-bold text-slate-800 mt-2">警报类型</h2>
+              <p className="text-xs text-slate-500 mt-1">共 {alarmTypeStats.total} 种类型 · 筛选命中 {alarmTypeStats.filteredCount} 种 · 启用中 {alarmTypeStats.enabledCount} 种 · {alarmTypeStats.creatorCount} 位创建人</p>
             </div>
 
             {/* Top Search / Filter Card matching screenshot image.png 1:1 */}
@@ -20511,8 +20497,9 @@ export default function App() {
                       className="w-48 bg-white border border-slate-300 rounded pl-2.5 pr-8 py-1 text-xs text-slate-400 focus:outline-none focus:border-blue-500 appearance-none cursor-pointer"
                     >
                       <option value="全部" className="text-slate-700">请选择</option>
-                      <option value="启用" className="text-slate-700">启用</option>
-                      <option value="停用" className="text-slate-700">停用</option>
+                      {alarmTypeStatusOptionList.map((status) => (
+                        <option key={status} value={status} className="text-slate-700">{status}</option>
+                      ))}
                     </select>
                     <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">∨</span>
                   </div>
@@ -20624,13 +20611,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {alarmTypesList
-                      .filter(item => {
-                        if (alarmTypeSearchName && !item.name.includes(alarmTypeSearchName)) return false;
-                        if (alarmTypeSearchOption !== '全部' && item.status !== alarmTypeSearchOption) return false;
-                        return true;
-                      })
-                      .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
+                    {filteredAlarmTypes
                       .map((item, index) => {
                         return (
                           <tr key={item.id} className="hover:bg-slate-50 transition-colors">

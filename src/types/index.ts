@@ -551,3 +551,62 @@ export interface BasePersonnelStats {
   /** 在职人数 */
   activeCount: number;
 }
+
+/** 警报相关类型：生产管理「警报类型」与日志管理「警报设置」两页使用 */
+export interface AlarmTypeItem {
+  id: string;
+  name: string;
+  /** 警报类型代码，如 0001 */
+  code: string;
+  desc: string;
+  /** 启用 / 停用 */
+  status: string;
+  creator: string;
+  createTime: string;
+}
+
+export interface AlarmTypeStats {
+  /** 警报类型总数 */
+  total: number;
+  /** 当前筛选命中的类型数 */
+  filteredCount: number;
+  /** 启用中的类型数 */
+  enabledCount: number;
+  /** 类型涉及的创建人数（去重） */
+  creatorCount: number;
+}
+
+export interface AlarmSettingItem {
+  id: string;
+  name: string;
+  /** 警报类型，如 高于阈值 / 低于阈值 / 设备故障 */
+  type: string;
+  /** 报警范围类型，如 设备类型 / 设备 */
+  scopeType: string;
+  pushMethod: string;
+  pushMechanism: string;
+  /** 推送人（顿号分隔） */
+  recipients: string;
+  /** 启用 / 停用 */
+  status: string;
+  creator: string;
+  createTime: string;
+  /** 新建/编辑弹窗补充字段（初始清单无此项） */
+  deviceType?: string;
+  attribute?: string;
+  triggerOperator?: string;
+  triggerValue?: string;
+  alarmMessage?: string;
+  recoveryMessage?: string;
+}
+
+export interface AlarmSettingStats {
+  /** 警报设置总数 */
+  total: number;
+  /** 当前筛选命中的设置数 */
+  filteredCount: number;
+  /** 启用中的设置数 */
+  enabledCount: number;
+  /** 设置涉及的警报类型数（去重） */
+  typeCount: number;
+}
