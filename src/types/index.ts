@@ -610,3 +610,93 @@ export interface AlarmSettingStats {
   /** 设置涉及的警报类型数（去重） */
   typeCount: number;
 }
+
+/** 轮灌分组与灌溉记录类型：智慧灌溉「轮灌分组」「灌溉记录」两页使用 */
+export interface RotationGroupItem {
+  id: string;
+  name: string;
+  /** 最大同时开启阀门数 */
+  maxConcurrent: number;
+  /** 切换重叠间隔（秒，展示文本） */
+  intervalDelay: string;
+  /** 组成阀门名称清单 */
+  valves: string[];
+  /** 轮灌中 / 空闲 */
+  status: string;
+}
+
+export interface RotationGroupStats {
+  /** 轮灌分组总数 */
+  total: number;
+  /** 轮灌中的分组数 */
+  runningCount: number;
+  /** 全部组成阀门数 */
+  valveCount: number;
+  /** 最大同时开启阀门数合计 */
+  maxConcurrentTotal: number;
+}
+
+export interface IrrigationLogItem {
+  id: string;
+  name: string;
+  /** 灌溉模式，如 定时模式 / 定量模式 / 手动模式 */
+  mode: string;
+  /** 关联地块 */
+  plot: string;
+  startTime: string;
+  /** 灌溉时长展示文本，如 45分钟 */
+  duration: string;
+  /** 耗水量展示文本，如 12.8 m³ */
+  waterVolume: string;
+  /** 已完成等状态 */
+  status: string;
+  /** 操作员/来源 */
+  operator: string;
+}
+
+export interface IrrigationLogStats {
+  /** 灌溉记录总数 */
+  total: number;
+  /** 当前筛选命中的记录数 */
+  filteredCount: number;
+  /** 已完成的记录数 */
+  completedCount: number;
+  /** 筛选命中记录的总耗水量（m³） */
+  totalWaterVolume: number;
+  /** 筛选命中记录的总灌溉时长（分钟） */
+  totalDurationMinutes: number;
+}
+
+/** 设备联动类型：设备管理「设备联动配置」页使用 */
+export interface DeviceLinkageItem {
+  id: string;
+  name: string;
+  /** 联动类型，如 控制联动 / 报警联动 / 图像识别联动 */
+  type: string;
+  /** 规则说明 */
+  remark: string;
+  /** 启用 / 停用 */
+  status: string;
+  creator: string;
+  createTime: string;
+  updater: string;
+  updateTime: string;
+  /** 编辑弹窗补充字段（初始清单无此项） */
+  triggerDevice?: string;
+  triggerParam?: string;
+  operator?: string;
+  threshold?: string;
+  actionDevice?: string;
+  actionValue?: string;
+}
+
+export interface DeviceLinkageStats {
+  /** 联动规则总数 */
+  total: number;
+  /** 当前筛选命中的规则数 */
+  filteredCount: number;
+  /** 启用中的规则数 */
+  enabledCount: number;
+  /** 规则涉及的联动类型数（去重） */
+  typeCount: number;
+}

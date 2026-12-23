@@ -34,6 +34,9 @@ import { INITIAL_BASE_INPUTS, baseInputCategoryOptions, filterBaseInputs, summar
 import { INITIAL_BASE_PERSONNEL, basePersonnelDeptOptions, filterBasePersonnel, summarizeBasePersonnel } from './data/basePersonnel';
 import { INITIAL_ALARM_TYPES, alarmTypeStatusOptions, filterAlarmTypes, summarizeAlarmTypes } from './data/alarmTypes';
 import { INITIAL_ALARM_SETTINGS, alarmSettingTypeOptions, filterAlarmSettings, summarizeAlarmSettings } from './data/alarmSettings';
+import { INITIAL_ROTATION_GROUPS, NEW_ROTATION_GROUP_VALVES, summarizeRotationGroups } from './data/rotationGroups';
+import { INITIAL_IRRIGATION_LOGS, irrigationLogModeOptions, filterIrrigationLogs, summarizeIrrigationLogs } from './data/irrigationLogs';
+import { INITIAL_DEVICE_LINKAGES, deviceLinkageTypeOptions, filterDeviceLinkages, summarizeDeviceLinkages } from './data/deviceLinkage';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -3780,18 +3783,14 @@ export default function App() {
   });
 
   // Rotation Groups State (轮灌分组)
-  const [rotationGroupsList, setRotationGroupsList] = useState([
-    { id: 'GRP-01', name: '黄精中药材一期轮灌组', maxConcurrent: 2, intervalDelay: '10', valves: ['黄精核心区主供水电磁阀#01', '黄精核心区支路线电磁阀#02'], status: '轮灌中' },
-    { id: 'GRP-02', name: '生态茶园喷灌轮灌组', maxConcurrent: 1, intervalDelay: '15', valves: ['武夷山茶园坡面自动灌溉阀#04'], status: '空闲' },
-  ]);
+  const [rotationGroupsList, setRotationGroupsList] = useState(INITIAL_ROTATION_GROUPS);
+  const rotationGroupStats = summarizeRotationGroups(rotationGroupsList);
 
   // Irrigation Logs State (灌溉记录)
-  const [smartIrrigationLogsList, setSmartIrrigationLogsList] = useState([
-    { id: 'LOG-20261012-01', name: '黄精核心区晨间轮灌计划', mode: '定时模式', plot: '多花黄精1号地块', startTime: '2026-10-12 08:30:00', duration: '45分钟', waterVolume: '12.8 m³', status: '已完成', operator: '系统自动(定时)' },
-    { id: 'LOG-20261012-02', name: '大红袍茶园土壤保湿滴灌', mode: '定时模式', plot: '武夷山大红袍茶园', startTime: '2026-10-12 07:00:00', duration: '45分钟', waterVolume: '8.5 m³', status: '已完成', operator: '系统自动(定时)' },
-    { id: 'LOG-20261011-03', name: '白茶核心区定量补水', mode: '定量模式', plot: '白茶核心园区', startTime: '2026-10-11 16:00:00', duration: '32分钟', waterVolume: '15.0 m³', status: '已完成', operator: '陈建明 (农艺师)' },
-    { id: 'LOG-20261010-04', name: '温室水肥一体紧急冲刷', mode: '手动模式', plot: '现代蔬菜示范园棚区', startTime: '2026-10-10 11:20:00', duration: '20分钟', waterVolume: '5.2 m³', status: '已完成', operator: '李亮' },
-  ]);
+  const [smartIrrigationLogsList, setSmartIrrigationLogsList] = useState(INITIAL_IRRIGATION_LOGS);
+  const [irrigationLogModeFilter, setIrrigationLogModeFilter] = useState('全部');
+  const filteredIrrigationLogs = filterIrrigationLogs(smartIrrigationLogsList, irrigationLogModeFilter);
+  const irrigationLogStats = summarizeIrrigationLogs(smartIrrigationLogsList, filteredIrrigationLogs);
 
   const [cardSettingTab, setCardSettingTab] = useState<'property' | 'status'>('property');
   const [showDeviceMapEditModal, setShowDeviceMapEditModal] = useState(false);
@@ -4286,13 +4285,12 @@ export default function App() {
   const [newMapName, setNewMapName] = useState('');
   const [newMapSort, setNewMapSort] = useState(1);
   const [newMapRemark, setNewMapRemark] = useState('');
-  const [linkageList, setLinkageList] = useState([
-    { id: '1', name: '智慧灌溉', type: '控制联动', remark: '当土壤湿度 30% 时，开启灌溉控制器', status: '启用', creator: '张珊', createTime: '2026-10-06 11:00:13', updater: '张珊', updateTime: '2026-10-07 15:00:13' },
-    { id: '2', name: '智能降温', type: '控制联动', remark: '当温度 > 32°C 且湿度 > 80% 时，启动通风系统', status: '停用', creator: '张珊', createTime: '2026-10-06 10:00:13', updater: '张珊', updateTime: '2026-10-07 11:00:13' },
-    { id: '4', name: '高温预警联动', type: '报警联动', remark: '温度 > 35°C 时发送短信通知管理员', status: '启用', creator: '张珊', createTime: '2026-10-06 09:30:13', updater: '张珊', updateTime: '2026-10-07 10:10:13' },
-    { id: '3', name: '智能开关', type: '控制联动', remark: '每日早晚各开启照明灯30分钟', status: '停用', creator: '张珊', createTime: '2026-10-06 09:50:13', updater: '张珊', updateTime: '2026-10-07 10:00:50' },
-    { id: '5', name: '病虫害AI识别联动', type: '图像识别联动', remark: '发现病斑后自动喷洒生物农药', status: '启用', creator: '张珊', createTime: '2026-10-06 09:00:13', updater: '张珊', updateTime: '2026-10-07 10:00:13' },
-  ]);
+  const [linkageList, setLinkageList] = useState(INITIAL_DEVICE_LINKAGES);
+  const [linkageKeyword, setLinkageKeyword] = useState('');
+  const [linkageTypeFilter, setLinkageTypeFilter] = useState('');
+  const [linkageDateFilter, setLinkageDateFilter] = useState('');
+  const filteredLinkages = filterDeviceLinkages(linkageList, linkageKeyword, linkageTypeFilter, linkageDateFilter);
+  const linkageStats = summarizeDeviceLinkages(linkageList, filteredLinkages);
   const [showLinkageEditModal, setShowLinkageEditModal] = useState(false);
   const [editingLinkage, setEditingLinkage] = useState<any | null>(null);
   const [simulationLinkageTarget, setSimulationLinkageTarget] = useState<any | null>(null);
@@ -22538,6 +22536,7 @@ export default function App() {
                 <span className="text-xs text-slate-400 font-medium">智慧农业平台 / <strong className="text-slate-800">智慧灌溉</strong></span>
                 <h2 className="text-xl font-black text-slate-800 mt-1">🔄 轮灌分组策略管理</h2>
                 <p className="text-xs text-slate-500 mt-1">合理分组多个管道电磁阀，按顺序轮流浇灌，保障主水压不骤降，实现均衡高效灌溉。</p>
+                <p className="text-xs text-slate-400 mt-1">共 {rotationGroupStats.total} 个分组 · 轮灌中 {rotationGroupStats.runningCount} 组 · 组成阀门 {rotationGroupStats.valveCount} 个 · 最大同时开启合计 {rotationGroupStats.maxConcurrentTotal} 个</p>
               </div>
 
               <button 
@@ -22549,7 +22548,7 @@ export default function App() {
                       name,
                       maxConcurrent: 2,
                       intervalDelay: '10',
-                      valves: ['茶园雾化阀#02', '黄精核心区主供水电磁阀#01'],
+                      valves: [...NEW_ROTATION_GROUP_VALVES],
                       status: '空闲'
                     }]);
                   }
@@ -22607,6 +22606,16 @@ export default function App() {
               <div>
                 <span className="text-xs text-slate-400 font-medium">智慧农业平台 / <strong className="text-slate-800">智慧灌溉</strong></span>
                 <h2 className="text-xl font-black text-slate-800 mt-1">📋 灌溉历史日志与水耗报表</h2>
+                <p className="text-xs text-slate-400 mt-1">共 {irrigationLogStats.total} 条记录 · 当前显示 {irrigationLogStats.filteredCount} 条 · 已完成 {irrigationLogStats.completedCount} 条 · 显示总耗水 {irrigationLogStats.totalWaterVolume.toFixed(1)} m³ · 显示总时长 {irrigationLogStats.totalDurationMinutes} 分钟</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-slate-600 whitespace-nowrap">灌溉模式:</span>
+                <select value={irrigationLogModeFilter} onChange={(e) => setIrrigationLogModeFilter(e.target.value)} className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none text-slate-700">
+                  <option value="全部">全部模式</option>
+                  {irrigationLogModeOptions(smartIrrigationLogsList).map((mode) => (
+                    <option key={mode} value={mode}>{mode}</option>
+                  ))}
+                </select>
               </div>
               <button 
                 onClick={() => alert('已导出 Excel 灌溉记录报表！')}
@@ -22632,7 +22641,7 @@ export default function App() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700 font-semibold">
-                  {smartIrrigationLogsList.map((log) => (
+                  {filteredIrrigationLogs.map((log) => (
                     <tr key={log.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="p-4 font-mono text-slate-400">{log.id}</td>
                       <td className="p-4 text-slate-800 font-bold">{log.name}</td>
@@ -22663,6 +22672,7 @@ export default function App() {
             <div className="space-y-1">
               <span className="text-xs text-slate-400 font-medium">智慧农业平台 / <strong className="text-slate-800">设备管理</strong></span>
               <h2 className="text-xl font-black text-slate-800">设备联动配置</h2>
+              <p className="text-xs text-slate-400">共 {linkageStats.total} 条规则 · 当前显示 {linkageStats.filteredCount} 条 · 启用中 {linkageStats.enabledCount} 条 · 涉及 {linkageStats.typeCount} 种联动类型</p>
             </div>
 
             {/* Filter Bar */}
@@ -22670,24 +22680,24 @@ export default function App() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-600 whitespace-nowrap">设备名称:</span>
-                  <input type="text" placeholder="请输入" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none" />
+                  <input type="text" placeholder="请输入" value={linkageKeyword} onChange={(e) => setLinkageKeyword(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none" />
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-600 whitespace-nowrap">联动类型:</span>
-                  <select className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none text-slate-700">
+                  <select value={linkageTypeFilter} onChange={(e) => setLinkageTypeFilter(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none text-slate-700">
                     <option value="">请选择</option>
-                    <option value="控制联动">控制联动</option>
-                    <option value="报警联动">报警联动</option>
-                    <option value="图像识别联动">图像识别联动</option>
+                    {deviceLinkageTypeOptions(linkageList).map((type) => (
+                      <option key={type} value={type}>{type}</option>
+                    ))}
                   </select>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-600 whitespace-nowrap">日期:</span>
-                  <input type="date" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none text-slate-700" />
+                  <input type="date" value={linkageDateFilter} onChange={(e) => setLinkageDateFilter(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none text-slate-700" />
                 </div>
                 <div className="flex items-center gap-2 justify-end">
-                  <button onClick={() => alert('已重置筛选条件')} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all">重置</button>
-                  <button onClick={() => alert('查询成功！')} className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow transition-all">查询</button>
+                  <button onClick={() => { setLinkageKeyword(''); setLinkageTypeFilter(''); setLinkageDateFilter(''); }} className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all">重置</button>
+                  <button onClick={() => alert(`查询成功！共命中 ${linkageStats.filteredCount} 条联动规则`)} className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow transition-all">查询</button>
                   <button onClick={() => alert('展开更多筛选项')} className="px-3 py-2 bg-slate-50 border border-slate-200 text-slate-600 text-xs font-bold rounded-xl flex items-center gap-1">展开 ∨</button>
                 </div>
               </div>
@@ -22738,7 +22748,7 @@ export default function App() {
 
               <div className="p-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {linkageList.map((item) => (
+                  {filteredLinkages.map((item) => (
                     <div key={item.id} className="bg-white rounded-3xl border border-slate-100 shadow-xl p-6 relative overflow-hidden flex flex-col justify-between space-y-4 hover:shadow-2xl transition-all">
                       <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 to-orange-500"></div>
                       <div className="space-y-3">
