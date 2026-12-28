@@ -790,3 +790,80 @@ export interface SemiIrrigationStats {
   /** 筛选命中任务涉及的传感器数（去重） */
   sensorCount: number;
 }
+
+/** 区域统计 / 项目统计报表相关类型：管理端两张统计报表共用汇总条 */
+export interface StatsSummaryEntry {
+  /** 汇总项名称，如 设备在线率 */
+  label: string;
+  /** 汇总值（已格式化），如 95.8% */
+  value: string;
+  /** 数值文字颜色类名，缺省 slate-700 */
+  tone?: string;
+}
+
+export interface RegionStatItem {
+  /** 区域名称，如 福建省 */
+  region: string;
+  projects: number;
+  enabledProjects: number;
+  disabledProjects: number;
+  devices: number;
+  onlineDevices: number;
+  offlineDevices: number;
+  plots: number;
+  /** 地块面积 m² */
+  plotArea: number;
+  plantingPlans: number;
+  finishedPlans: number;
+  unfinishedPlans: number;
+}
+
+export interface RegionStatSummary {
+  regions: number;
+  projects: number;
+  enabledProjects: number;
+  devices: number;
+  onlineDevices: number;
+  /** 设备在线率 %，保留一位小数 */
+  onlineRate: number;
+  plots: number;
+  plotArea: number;
+  plantingPlans: number;
+  finishedPlans: number;
+  /** 种植计划完成率 %，保留一位小数 */
+  planRate: number;
+}
+
+export interface ProjectStatItem {
+  /** 项目名称，如 时代玫瑰园 */
+  project: string;
+  /** 所属组织 */
+  organization: string;
+  /** 区域，如 福建厦门 */
+  area: string;
+  devices: number;
+  onlineDevices: number;
+  offlineDevices: number;
+  plots: number;
+  /** 地块面积 m² */
+  plotArea: number;
+  plantingPlans: number;
+  finishedPlans: number;
+  unfinishedPlans: number;
+}
+
+export interface ProjectStatSummary {
+  projects: number;
+  /** 涉及组织数（去重） */
+  organizations: number;
+  devices: number;
+  onlineDevices: number;
+  /** 设备在线率 %，保留一位小数 */
+  onlineRate: number;
+  plots: number;
+  plotArea: number;
+  plantingPlans: number;
+  finishedPlans: number;
+  /** 种植计划完成率 %，保留一位小数 */
+  planRate: number;
+}
