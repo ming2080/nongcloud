@@ -37,6 +37,9 @@ import { INITIAL_ALARM_SETTINGS, alarmSettingTypeOptions, filterAlarmSettings, s
 import { INITIAL_ROTATION_GROUPS, NEW_ROTATION_GROUP_VALVES, summarizeRotationGroups } from './data/rotationGroups';
 import { INITIAL_IRRIGATION_LOGS, irrigationLogModeOptions, filterIrrigationLogs, summarizeIrrigationLogs } from './data/irrigationLogs';
 import { INITIAL_DEVICE_LINKAGES, deviceLinkageTypeOptions, filterDeviceLinkages, summarizeDeviceLinkages } from './data/deviceLinkage';
+import { INITIAL_TIMED_IRRIGATION, timedIrrigationTypeOptions, timedIrrigationStatusOptions, filterTimedIrrigation, summarizeTimedIrrigation } from './data/timedIrrigation';
+import { INITIAL_VOLUME_IRRIGATION, volumeIrrigationModeOptions, volumeIrrigationStatusOptions, filterVolumeIrrigation, summarizeVolumeIrrigation } from './data/volumeIrrigation';
+import { INITIAL_SEMI_IRRIGATION, semiIrrigationTaskOptions, filterSemiIrrigation, summarizeSemiIrrigation } from './data/semiIrrigation';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -2449,86 +2452,7 @@ export default function App() {
   };
 
   // Smart Irrigation (智慧灌溉) - Timed Irrigation (定时灌溉) States
-  const [timedIrrigationList, setTimedIrrigationList] = useState([
-    {
-      id: 'TI-001',
-      taskName: '自动定时灌溉-01',
-      deviceName: '主渠电磁阀-A01',
-      type: '定时',
-      mode: '每天',
-      remark: '每日08:00, 18:00各灌溉30分钟; 水量: 15m³/h',
-      status: '已启用',
-      creator: '张伟',
-      createTime: '2026-10-05 09:30:00',
-      updateTime: '2026-10-12 14:20:15',
-      checked: false,
-    },
-    {
-      id: 'TI-002',
-      taskName: '1号大棚轮灌计划',
-      deviceName: '1号大棚水肥一体机',
-      type: '定时',
-      mode: '按周(周一,三,五)',
-      remark: '每周一三五 09:00 灌溉45分钟',
-      status: '已启用',
-      creator: '李强',
-      createTime: '2026-10-06 10:15:00',
-      updateTime: '2026-10-11 11:05:20',
-      checked: false,
-    },
-    {
-      id: 'TI-003',
-      taskName: '智能水肥定时补水',
-      deviceName: '2号离心泵控制柜',
-      type: '定时',
-      mode: '隔1天',
-      remark: '隔天10:00 灌溉20分钟',
-      status: '已启用',
-      creator: '王芳',
-      createTime: '2026-10-07 14:22:10',
-      updateTime: '2026-10-12 09:10:00',
-      checked: false,
-    },
-    {
-      id: 'TI-004',
-      taskName: '育苗棚日常浇灌',
-      deviceName: '水肥一体机-03',
-      type: '定时',
-      mode: '每天',
-      remark: '每日07:30, 16:30 自动微喷20分钟',
-      status: '已禁用',
-      creator: '赵铁柱',
-      createTime: '2026-10-08 16:00:00',
-      updateTime: '2026-10-10 18:00:00',
-      checked: false,
-    },
-    {
-      id: 'TI-005',
-      taskName: '东区果园定时水肥',
-      deviceName: '南区滴灌总阀-B',
-      type: '定时',
-      mode: '按月(1日,15日)',
-      remark: '每月1日, 15日 08:00 深度灌溉90分钟',
-      status: '已启用',
-      creator: '陈明',
-      createTime: '2026-10-09 11:30:00',
-      updateTime: '2026-10-12 15:45:10',
-      checked: false,
-    },
-    {
-      id: 'TI-006',
-      taskName: '茶园微喷定时降温',
-      deviceName: '武夷茶园喷灌阀-04',
-      type: '定时',
-      mode: '工作日',
-      remark: '工作日 12:00 喷雾降温15分钟',
-      status: '已禁用',
-      creator: '刘洋',
-      createTime: '2026-10-10 08:10:00',
-      updateTime: '2026-10-11 17:20:30',
-      checked: false,
-    },
-  ]);
+  const [timedIrrigationList, setTimedIrrigationList] = useState(INITIAL_TIMED_IRRIGATION);
 
   const [timingFilterDeviceName, setTimingFilterDeviceName] = useState('');
   const [timingFilterType, setTimingFilterType] = useState('全部');
@@ -2606,157 +2530,14 @@ export default function App() {
   const [volumeIrrigationStatus, setVolumeIrrigationStatus] = useState<'运行中' | '空闲' | '已暂停'>('空闲');
   const [volumeCurrentDelivered, setVolumeCurrentDelivered] = useState('8.4');
 
-  const [volumeIrrigationList, setVolumeIrrigationList] = useState([
-    {
-      id: 'VOL-001',
-      taskName: '1号大棚定量灌溉',
-      taskCode: 'DLGG-20261012-01',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '3个时段',
-      deviceCount: '20台',
-      remark: '每日10点开始，轮流浇灌5分钟',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-10-12 18:30:13',
-      updater: '管理员',
-      updateTime: '2026-10-12 18:30:13',
-      targetVolume: '15.0',
-      flowLimit: '2.5',
-      mode: '定量单次',
-      deviceName: '黄精核心区主供水电磁阀#01',
-    },
-    {
-      id: 'VOL-002',
-      taskName: '2号大棚定量灌溉',
-      taskCode: 'DLGG-20261012-02',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '3个时段',
-      deviceCount: '20台',
-      remark: '每周1至周5的10点开始，轮流浇灌5分钟',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-10-12 14:20:00',
-      updater: '管理员',
-      updateTime: '2026-10-12 14:20:00',
-      targetVolume: '20.0',
-      flowLimit: '3.0',
-      mode: '循环定量',
-      deviceName: '武夷山茶园坡面自动灌溉阀#04',
-    },
-    {
-      id: 'VOL-003',
-      taskName: '3号大棚定量灌溉',
-      taskCode: 'DLGG-20261011-03',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '',
-      deviceCount: '',
-      remark: '每月指定日期10点开始，轮流浇灌5分钟',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-10-11 09:15:20',
-      updater: '管理员',
-      updateTime: '2026-10-11 09:15:20',
-      targetVolume: '25.0',
-      flowLimit: '3.5',
-      mode: '定量单次',
-      deviceName: '黄精苗床微喷高压电磁阀#03',
-    },
-    {
-      id: 'VOL-004',
-      taskName: '4号大棚定量灌溉',
-      taskCode: 'DLGG-20261010-04',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '',
-      deviceCount: '',
-      remark: '每隔1日10点开始，轮流浇灌5分钟',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-10-10 16:00:13',
-      updater: '管理员',
-      updateTime: '2026-10-10 16:00:13',
-      targetVolume: '10.0',
-      flowLimit: '2.0',
-      mode: '循环定量',
-      deviceName: '寿光现代高科园温室水肥阀#05',
-    },
-    {
-      id: 'VOL-005',
-      taskName: '5号大棚定量灌溉',
-      taskCode: 'DLGG-20261009-05',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '2个时段',
-      deviceCount: '15台',
-      remark: '每日14点开始，定量15m³精确节水浇灌',
-      status: '启用',
-      creator: '张工程师',
-      createTime: '2026-10-09 11:30:00',
-      updater: '张工程师',
-      updateTime: '2026-10-09 11:30:00',
-      targetVolume: '15.0',
-      flowLimit: '2.8',
-      mode: '定量单次',
-      deviceName: '黄精核心区主供水电磁阀#01',
-    },
-    {
-      id: 'VOL-006',
-      taskName: '6号大棚定量灌溉',
-      taskCode: 'DLGG-20261008-06',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '4个时段',
-      deviceCount: '25台',
-      remark: '育苗温室自动分段定量补水配比',
-      status: '启用',
-      creator: '李队长',
-      createTime: '2026-10-08 10:00:00',
-      updater: '李队长',
-      updateTime: '2026-10-08 10:00:00',
-      targetVolume: '30.0',
-      flowLimit: '4.0',
-      mode: '循环定量',
-      deviceName: '寿光现代高科园温室水肥阀#05',
-    },
-    {
-      id: 'VOL-007',
-      taskName: '7号大棚定量灌溉',
-      taskCode: 'DLGG-20261005-07',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '1个时段',
-      deviceCount: '10台',
-      remark: '苗床微喷定量供水高压控湿',
-      status: '禁用',
-      creator: '王管理员',
-      createTime: '2026-10-05 15:45:10',
-      updater: '王管理员',
-      updateTime: '2026-10-05 15:45:10',
-      targetVolume: '8.0',
-      flowLimit: '1.5',
-      mode: '定量单次',
-      deviceName: '黄精苗床微喷高压电磁阀#03',
-    },
-    {
-      id: 'VOL-008',
-      taskName: '8号大棚定量灌溉',
-      taskCode: 'DLGG-20260928-08',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '2个时段',
-      deviceCount: '18台',
-      remark: '茶园坡面蓄水池定量轮灌5m³',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-09-28 09:00:13',
-      updater: '管理员',
-      updateTime: '2026-09-28 09:00:13',
-      targetVolume: '12.0',
-      flowLimit: '2.2',
-      mode: '循环定量',
-      deviceName: '武夷山茶园坡面自动灌溉阀#04',
-    },
-  ]);
+  const [volumeIrrigationList, setVolumeIrrigationList] = useState(INITIAL_VOLUME_IRRIGATION);
 
   const [volumeSearchTaskName, setVolumeSearchTaskName] = useState('');
   const [volumeSearchSelect, setVolumeSearchSelect] = useState('全部');
   const [volumeSearchDateRange, setVolumeSearchDateRange] = useState('');
   const [volumeIsExpandedFilter, setVolumeIsExpandedFilter] = useState(false);
+  const [volumeFilterMode, setVolumeFilterMode] = useState('全部');
+  const [volumeFilterStatus, setVolumeFilterStatus] = useState('全部');
   const [volumeSelectedIds, setVolumeSelectedIds] = useState<string[]>([]);
 
   const [showCreateVolumeModal, setShowCreateVolumeModal] = useState(false);
@@ -2793,174 +2574,21 @@ export default function App() {
   const [volumeDispatchProtocol, setVolumeDispatchProtocol] = useState('Modbus-RTU over RS485 / LoRaWAN');
 
   // Semi-Intelligent Irrigation State (半智能灌溉 - Exact 1:1 Match to image.png screenshot with new dates descending)
-  const [semiIrrigationList, setSemiIrrigationList] = useState([
-    {
-      id: 'SEMI-001',
-      taskName: '1号大棚半智能灌溉',
-      taskCode: 'BZNGG-20261012-01',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '3个时段',
-      deviceCount: '20台',
-      remark: '每日10点开启，根据土壤湿度联动下发轮灌5分钟',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-10-12 18:30:13',
-      updater: '管理员',
-      updateTime: '2026-10-12 18:30:13',
-      deviceName: '1号大棚主控电磁阀',
-      sensorName: '1号大棚土壤湿度传感器#01',
-      triggerCond: '土壤湿度 < 30%',
-      stopCond: '土壤湿度 ≥ 60%',
-      maxDuration: '60分钟',
-      mode: '半智能闭环',
-    },
-    {
-      id: 'SEMI-002',
-      taskName: '2号大棚半智能灌溉',
-      taskCode: 'BZNGG-20261012-02',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '3个时段',
-      deviceCount: '20台',
-      remark: '每周1至周5的10点触发，湿度低于35%时轮浇灌5分钟',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-10-12 14:20:00',
-      updater: '管理员',
-      updateTime: '2026-10-12 14:20:00',
-      deviceName: '武夷山茶园坡面自动灌溉阀#04',
-      sensorName: '多层土壤水分速测仪#02',
-      triggerCond: '土壤湿度 < 35%',
-      stopCond: '土壤湿度 ≥ 65%',
-      maxDuration: '45分钟',
-      mode: '湿度上限智能切换',
-    },
-    {
-      id: 'SEMI-003',
-      taskName: '3号大棚半智能灌溉',
-      taskCode: 'BZNGG-20261011-03',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '',
-      deviceCount: '',
-      remark: '每月指定日期10点检测，土壤含水率智能节水冲刷',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-10-11 09:15:20',
-      updater: '管理员',
-      updateTime: '2026-10-11 09:15:20',
-      deviceName: '黄精苗床微喷高压电磁阀#03',
-      sensorName: '温室环境综合传感器#03',
-      triggerCond: '基质含水率 < 35%',
-      stopCond: '基质含水率 ≥ 70%',
-      maxDuration: '30分钟',
-      mode: '含水率阈值控制',
-    },
-    {
-      id: 'SEMI-004',
-      taskName: '4号大棚半智能灌溉',
-      taskCode: 'BZNGG-20261010-04',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '',
-      deviceCount: '',
-      remark: '每隔1日10点监测触发，达到低湿度阀门开启',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-10-10 16:00:13',
-      updater: '管理员',
-      updateTime: '2026-10-10 16:00:13',
-      deviceName: '寿光现代高科园温室水肥阀#05',
-      sensorName: '4号大棚墒情监测桩',
-      triggerCond: '土壤湿度 < 28%',
-      stopCond: '土壤湿度 ≥ 60%',
-      maxDuration: '40分钟',
-      mode: '半智能闭环',
-    },
-    {
-      id: 'SEMI-005',
-      taskName: '5号大棚半智能灌溉',
-      taskCode: 'BZNGG-20261009-05',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '2个时段',
-      deviceCount: '15台',
-      remark: '温室花卉基质含水量自动补偿浇灌',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-10-09 11:30:00',
-      updater: '管理员',
-      updateTime: '2026-10-09 11:30:00',
-      deviceName: '黄精核心区主供水电磁阀#01',
-      sensorName: '5号花卉温室湿度针',
-      triggerCond: '土壤湿度 < 32%',
-      stopCond: '土壤湿度 ≥ 65%',
-      maxDuration: '50分钟',
-      mode: '湿度上限智能切换',
-    },
-    {
-      id: 'SEMI-006',
-      taskName: '6号大棚半智能灌溉',
-      taskCode: 'BZNGG-20261008-06',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '4个时段',
-      deviceCount: '25台',
-      remark: '育苗温室自动分段半智能高压控湿',
-      status: '禁用',
-      creator: '管理员',
-      createTime: '2026-10-08 10:00:00',
-      updater: '管理员',
-      updateTime: '2026-10-08 10:00:00',
-      deviceName: '寿光现代高科园温室水肥阀#05',
-      sensorName: '6号育苗大棚土壤多点采集仪',
-      triggerCond: '土壤湿度 < 30%',
-      stopCond: '土壤湿度 ≥ 70%',
-      maxDuration: '60分钟',
-      mode: '含水率阈值控制',
-    },
-    {
-      id: 'SEMI-007',
-      taskName: '7号大棚半智能灌溉',
-      taskCode: 'BZNGG-20261005-07',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '1个时段',
-      deviceCount: '10台',
-      remark: '苗床微喷定量与湿度双因子驱动补水',
-      status: '禁用',
-      creator: '管理员',
-      createTime: '2026-10-05 15:45:10',
-      updater: '管理员',
-      updateTime: '2026-10-05 15:45:10',
-      deviceName: '黄精苗床微喷高压电磁阀#03',
-      sensorName: '7号苗床湿度传感器',
-      triggerCond: '土壤湿度 < 25%',
-      stopCond: '土壤湿度 ≥ 55%',
-      maxDuration: '20分钟',
-      mode: '半智能闭环',
-    },
-    {
-      id: 'SEMI-008',
-      taskName: '8号大棚半智能灌溉',
-      taskCode: 'BZNGG-20260928-08',
-      deviceType: '物联网灌溉控制器',
-      workPeriods: '2个时段',
-      deviceCount: '18台',
-      remark: '茶园坡面蓄水池半智能轮灌水肥',
-      status: '启用',
-      creator: '管理员',
-      createTime: '2026-09-28 09:00:13',
-      updater: '管理员',
-      updateTime: '2026-09-28 09:00:13',
-      deviceName: '武夷山茶园坡面自动灌溉阀#04',
-      sensorName: '高山茶园土壤湿度网格',
-      triggerCond: '土壤湿度 < 30%',
-      stopCond: '土壤湿度 ≥ 60%',
-      maxDuration: '45分钟',
-      mode: '半智能闭环',
-    },
-  ]);
+  const [semiIrrigationList, setSemiIrrigationList] = useState(INITIAL_SEMI_IRRIGATION);
 
   const [semiSearchTaskName, setSemiSearchTaskName] = useState('');
   const [semiSearchSelect, setSemiSearchSelect] = useState('全部');
   const [semiSearchDateRange, setSemiSearchDateRange] = useState('');
   const [semiSearchStatus, setSemiSearchStatus] = useState('全部');
   const [semiSelectedIds, setSemiSelectedIds] = useState<string[]>([]);
+
+  // 定时/定量/半智能三页的筛选结果与汇总统一由数据模块推导，表格与页脚共用
+  const filteredTimedIrrigation = filterTimedIrrigation(timedIrrigationList, timingFilterDeviceName, timingFilterType, timingFilterStatus);
+  const timedIrrigationStats = summarizeTimedIrrigation(timedIrrigationList, filteredTimedIrrigation);
+  const filteredVolumeIrrigation = filterVolumeIrrigation(volumeIrrigationList, volumeSearchTaskName, volumeFilterMode, volumeFilterStatus);
+  const volumeIrrigationStats = summarizeVolumeIrrigation(volumeIrrigationList, filteredVolumeIrrigation);
+  const filteredSemiIrrigation = filterSemiIrrigation(semiIrrigationList, semiSearchTaskName, semiSearchSelect, semiSearchStatus);
+  const semiIrrigationStats = summarizeSemiIrrigation(semiIrrigationList, filteredSemiIrrigation);
 
   const [showCreateSemiModal, setShowCreateSemiModal] = useState(false);
   const [showEditSemiModal, setShowEditSemiModal] = useState(false);
@@ -17706,9 +17334,9 @@ export default function App() {
                       className="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer"
                     >
                       <option value="全部">全部</option>
-                      <option value="定时">定时</option>
-                      <option value="单次">单次</option>
-                      <option value="循环">循环</option>
+                      {timedIrrigationTypeOptions(timedIrrigationList).map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
                     </select>
                   </div>
 
@@ -17721,8 +17349,9 @@ export default function App() {
                       className="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer"
                     >
                       <option value="全部">全部</option>
-                      <option value="已启用">已启用</option>
-                      <option value="已禁用">已禁用</option>
+                      {timedIrrigationStatusOptions(timedIrrigationList).map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -17864,12 +17493,7 @@ export default function App() {
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
                     {(() => {
-                      const filtered = timedIrrigationList.filter(item => {
-                        const matchDevice = !timingFilterDeviceName || item.deviceName.includes(timingFilterDeviceName) || item.taskName.includes(timingFilterDeviceName);
-                        const matchType = timingFilterType === '全部' || item.type === timingFilterType;
-                        const matchStatus = timingFilterStatus === '全部' || item.status === timingFilterStatus;
-                        return matchDevice && matchType && matchStatus;
-                      }).sort((a, b) => b.createTime.localeCompare(a.createTime));
+                      const filtered = filteredTimedIrrigation;
 
                       if (filtered.length === 0) {
                         return (
@@ -18015,7 +17639,7 @@ export default function App() {
               {/* Pagination Bar */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-500 font-medium">
                 <div>
-                  共 <strong className="text-slate-800 font-mono">{timedIrrigationList.length}</strong> 条记录
+                  共 <strong className="text-slate-800 font-mono">{timedIrrigationStats.total}</strong> 条记录（筛选命中 {timedIrrigationStats.filteredCount} 条，已启用 {timedIrrigationStats.enabledCount} 条，涉及设备 {timedIrrigationStats.deviceCount} 台）
                 </div>
                 <div className="flex items-center gap-2">
                   <button className="px-2.5 py-1 bg-white border border-slate-300 rounded text-slate-400 cursor-not-allowed text-xs">&lt;</button>
@@ -18098,6 +17722,8 @@ export default function App() {
                       setVolumeSearchTaskName('');
                       setVolumeSearchSelect('全部');
                       setVolumeSearchDateRange('');
+                      setVolumeFilterMode('全部');
+                      setVolumeFilterStatus('全部');
                     }}
                     className="px-3.5 py-1 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-medium text-xs rounded transition-all cursor-pointer"
                   >
@@ -18125,18 +17751,20 @@ export default function App() {
                 <div className="pt-3 mt-3 border-t border-slate-100 flex flex-wrap items-center gap-6 animate-in fade-in duration-150">
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-slate-700 font-medium shrink-0">灌溉模式:</span>
-                    <select className="w-36 bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700 cursor-pointer">
+                    <select value={volumeFilterMode} onChange={(e) => setVolumeFilterMode(e.target.value)} className="w-36 bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700 cursor-pointer">
                       <option value="全部">全部模式</option>
-                      <option value="定量单次">定量单次</option>
-                      <option value="循环定量">循环定量</option>
+                      {volumeIrrigationModeOptions(volumeIrrigationList).map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
                     </select>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-slate-700 font-medium shrink-0">任务状态:</span>
-                    <select className="w-36 bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700 cursor-pointer">
+                    <select value={volumeFilterStatus} onChange={(e) => setVolumeFilterStatus(e.target.value)} className="w-36 bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-700 cursor-pointer">
                       <option value="全部">全部状态</option>
-                      <option value="启用">启用</option>
-                      <option value="禁用">禁用</option>
+                      {volumeIrrigationStatusOptions(volumeIrrigationList).map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -18265,12 +17893,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
-                    {[...volumeIrrigationList]
-                      .filter(item => {
-                        if (volumeSearchTaskName && !item.taskName.includes(volumeSearchTaskName)) return false;
-                        return true;
-                      })
-                      .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
+                    {filteredVolumeIrrigation
                       .map((item, idx) => {
                         const isChecked = volumeSelectedIds.includes(item.id);
                         return (
@@ -18389,7 +18012,7 @@ export default function App() {
               {/* Pagination Bar */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-500 font-medium">
                 <div>
-                  共 <strong className="text-slate-800 font-mono">{volumeIrrigationList.length}</strong> 条记录
+                  共 <strong className="text-slate-800 font-mono">{volumeIrrigationStats.total}</strong> 条记录（筛选命中 {volumeIrrigationStats.filteredCount} 条，已启用 {volumeIrrigationStats.enabledCount} 条，命中目标水量合计 {volumeIrrigationStats.targetVolumeTotal.toFixed(1)} m³，浇灌设备 {volumeIrrigationStats.deviceTotal} 台）
                 </div>
                 <div className="flex items-center gap-2">
                   <button className="px-2.5 py-1 bg-white border border-slate-300 rounded text-slate-400 cursor-not-allowed text-xs">&lt;</button>
@@ -18444,9 +18067,9 @@ export default function App() {
                       className="w-40 bg-white border border-slate-300 focus:border-blue-500 rounded px-2.5 py-1 text-xs text-slate-400 outline-none cursor-pointer"
                     >
                       <option value="全部">请选择</option>
-                      <option value="1号大棚半智能灌溉">1号大棚半智能灌溉</option>
-                      <option value="2号大棚半智能灌溉">2号大棚半智能灌溉</option>
-                      <option value="3号大棚半智能灌溉">3号大棚半智能灌溉</option>
+                      {semiIrrigationTaskOptions(semiIrrigationList).map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
                     </select>
                   </div>
 
@@ -18612,14 +18235,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {semiIrrigationList
-                      .filter(item => {
-                        if (semiSearchTaskName && !item.taskName.includes(semiSearchTaskName)) return false;
-                        if (semiSearchSelect !== '全部' && item.taskName !== semiSearchSelect) return false;
-                        if (semiSearchStatus !== '全部' && item.status !== semiSearchStatus) return false;
-                        return true;
-                      })
-                      .sort((a, b) => new Date(b.updateTime || b.createTime).getTime() - new Date(a.updateTime || a.createTime).getTime())
+                    {filteredSemiIrrigation
                       .map((item, index) => {
                         return (
                           <tr key={item.id} className="hover:bg-slate-50 transition-colors">
@@ -18731,6 +18347,9 @@ export default function App() {
 
               {/* Pagination Bar matching screenshot image.png */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-slate-500 font-medium">
+                <div>
+                  共 <strong className="text-slate-800 font-mono">{semiIrrigationStats.total}</strong> 条记录（筛选命中 {semiIrrigationStats.filteredCount} 条，已启用 {semiIrrigationStats.enabledCount} 条，涉及传感器 {semiIrrigationStats.sensorCount} 台）
+                </div>
                 <div className="flex items-center gap-1">
                   <button className="px-2.5 py-1 bg-white border border-slate-300 rounded text-slate-400 cursor-not-allowed text-xs">&lt;</button>
                   <button className="px-2.5 py-1 bg-[#1890ff] text-white rounded font-bold text-xs">1</button>

@@ -700,3 +700,93 @@ export interface DeviceLinkageStats {
   /** 规则涉及的联动类型数（去重） */
   typeCount: number;
 }
+
+/** 定时/定量/半智能灌溉类型：智慧灌溉三页使用 */
+export interface TimedIrrigationItem {
+  id: string;
+  taskName: string;
+  deviceName: string;
+  /** 灌溉类型，如 定时 / 单次 / 循环 */
+  type: string;
+  /** 周期模式，如 每天 / 按周(周一,三,五) */
+  mode: string;
+  remark: string;
+  /** 已启用 / 已禁用 */
+  status: string;
+  creator: string;
+  createTime: string;
+  updateTime: string;
+  checked: boolean;
+}
+
+export interface TimedIrrigationStats {
+  total: number;
+  filteredCount: number;
+  enabledCount: number;
+  /** 筛选命中任务涉及的设备数（去重） */
+  deviceCount: number;
+}
+
+export interface VolumeIrrigationItem {
+  id: string;
+  taskName: string;
+  taskCode: string;
+  deviceType: string;
+  /** 工作时段展示文本，如 3个时段 */
+  workPeriods: string;
+  /** 浇灌设备展示文本，如 20台 */
+  deviceCount: string;
+  remark: string;
+  /** 启用 / 禁用 */
+  status: string;
+  creator: string;
+  createTime: string;
+  updater: string;
+  updateTime: string;
+  /** 目标水量（m³，展示文本） */
+  targetVolume: string;
+  flowLimit: string;
+  /** 灌溉模式，如 定量单次 / 循环定量 */
+  mode: string;
+  deviceName: string;
+}
+
+export interface VolumeIrrigationStats {
+  total: number;
+  filteredCount: number;
+  enabledCount: number;
+  /** 筛选命中任务的目标水量合计（m³） */
+  targetVolumeTotal: number;
+  /** 筛选命中任务的浇灌设备合计（台） */
+  deviceTotal: number;
+}
+
+export interface SemiIrrigationItem {
+  id: string;
+  taskName: string;
+  taskCode: string;
+  deviceType: string;
+  workPeriods: string;
+  deviceCount: string;
+  remark: string;
+  /** 启用 / 禁用 */
+  status: string;
+  creator: string;
+  createTime: string;
+  updater: string;
+  updateTime: string;
+  deviceName: string;
+  sensorName: string;
+  triggerCond: string;
+  stopCond: string;
+  maxDuration: string;
+  mode: string;
+}
+
+export interface SemiIrrigationStats {
+  total: number;
+  filteredCount: number;
+  enabledCount: number;
+  /** 筛选命中任务涉及的传感器数（去重） */
+  sensorCount: number;
+}
