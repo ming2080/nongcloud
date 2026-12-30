@@ -46,6 +46,9 @@ import { StatsSummaryBar } from './components/StatsSummaryBar';
 import { INITIAL_TASK_TYPES, taskTypeNameOptions, filterTaskTypes, summarizeTaskTypes } from './data/taskTypes';
 import { INITIAL_DISPATCH_LOGS, dispatchTypeOptions, filterDispatchLogs, summarizeDispatchLogs } from './data/dispatchLogs';
 import { INITIAL_OPERATION_LOGS, operationModuleOptions, filterOperationLogs, summarizeOperationLogs } from './data/operationLogs';
+import { INITIAL_OPERATION_METHODS, operationMethodCreatorOptions, filterOperationMethods, summarizeOperationMethods } from './data/baseOperationMethods';
+import { INITIAL_JOB_TYPES, jobTypeCreatorOptions, filterJobTypes, summarizeJobTypes } from './data/baseJobTypes';
+import { INITIAL_MATERIAL_TYPES, materialTypeCreatorOptions, filterMaterialTypes, summarizeMaterialTypes } from './data/baseMaterialTypes';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -3233,18 +3236,7 @@ export default function App() {
   const [deletingOperationMethodItem, setDeletingOperationMethodItem] = useState<any | null>(null);
   const emptyOperationMethodForm = { name: '', desc: '', sort: 1, creator: '陈建明' };
   const [operationMethodForm, setOperationMethodForm] = useState(emptyOperationMethodForm);
-  const [operationMethodsList, setOperationMethodsList] = useState([
-    { id: '1', name: '水肥一体化首部加压滴灌', desc: '利用首部变频加压泵与文丘里施肥器通过PE管网精准滴灌', sort: 1, creator: '陈建明', createTime: '2026-10-13 11:30:00' },
-    { id: '2', name: '物联网微喷灌自动化', desc: '通过地块温湿度传感器联动电磁阀进行定时定量微喷灌', sort: 2, creator: '魏明华', createTime: '2026-10-12 15:00:00' },
-    { id: '3', name: '植保无人机飞防作业', desc: '使用多旋翼植保无人机对连栋大棚及露天基地高效喷洒叶面肥', sort: 3, creator: '黄立新', createTime: '2026-10-12 10:10:00' },
-    { id: '4', name: '旋耕机起垄深翻整地', desc: '采用四轮拖拉机搭载旋耕犁进行基地土壤深翻与标准化起垄', sort: 4, creator: '张建国', createTime: '2026-10-11 16:20:00' },
-    { id: '5', name: '人工精细中耕除草', desc: '组织劳动力针对中草药幼苗期行间杂草进行人工锄草与松土培土', sort: 5, creator: '郭志强', createTime: '2026-10-10 14:00:00' },
-    { id: '6', name: '大棚电动卷膜通风', desc: '根据气象监控数据自动或远程遥控电动卷膜机收放卷帘通风', sort: 6, creator: '许玲霞', createTime: '2026-10-09 09:30:00' },
-    { id: '7', name: '太阳能频振式诱控', desc: '利用太阳能频振式杀虫灯与性诱剂对鳞翅目害虫物理绿色防控', sort: 7, creator: '王海峰', createTime: '2026-10-08 16:00:00' },
-    { id: '8', name: '滴灌管道反冲洗保养', desc: '定期打开末端冲洗阀对PE滴灌主管及毛管沉淀杂质进行高压冲洗', sort: 8, creator: '林晓东', createTime: '2026-10-07 11:15:00' },
-    { id: '9', name: '中草药成熟期人工采挖', desc: '三年生多花黄精标准化人工采挖、去泥分级与转运筐装载作业', sort: 9, creator: '刘桂英', createTime: '2026-10-06 08:45:00' },
-    { id: '10', name: '腐熟有机肥撒施翻压', desc: '采用有机肥抛撒机结合人工均匀撒施后旋耕机翻压入土改良', sort: 10, creator: '郑志强', createTime: '2026-10-05 15:30:00' },
-  ]);
+  const [operationMethodsList, setOperationMethodsList] = useState(INITIAL_OPERATION_METHODS);
 
   // 基础资料管理 - 作业类型 States
   const [jobTypeSearchName, setJobTypeSearchName] = useState('');
@@ -3259,18 +3251,7 @@ export default function App() {
   const [showBatchDeleteJobTypeModal, setShowBatchDeleteJobTypeModal] = useState(false);
   const emptyJobTypeForm = { name: '', desc: '', sort: 1, creator: '陈建明' };
   const [jobTypeForm, setJobTypeForm] = useState(emptyJobTypeForm);
-  const [jobTypesList, setJobTypesList] = useState([
-    { id: '1', name: '水肥一体化灌溉作业', desc: '根据土壤湿度传感器自动开启首部变频泵及电磁阀施肥浇水', sort: 1, creator: '陈建明', createTime: '2026-10-13 11:00:00' },
-    { id: '2', name: '智能化植保喷淋', desc: '连栋温室顶喷及杀虫灯物理与生物防治植保作业', sort: 2, creator: '魏明华', createTime: '2026-10-12 14:30:00' },
-    { id: '3', name: '大棚温湿度调控', desc: '电动卷膜机开闭与外遮阳网收拢释放通风降温作业', sort: 3, creator: '黄立新', createTime: '2026-10-11 09:20:00' },
-    { id: '4', name: '土壤深翻与旋耕整地', desc: '多花黄精种植基地底肥施入与旋耕机起垄作业', sort: 4, creator: '张建国', createTime: '2026-10-10 16:10:00' },
-    { id: '5', name: '中耕除草与培土', desc: '人工结合机械化中耕松土与根系培土追肥作业', sort: 5, creator: '郭志强', createTime: '2026-10-09 10:00:00' },
-    { id: '6', name: '采收与分级包装', desc: '中药材成熟期人工采挖、分拣清洗与包装入库作业', sort: 6, creator: '许玲霞', createTime: '2026-10-08 08:30:00' },
-    { id: '7', name: '滴灌系统反冲洗与维护', desc: '定期对首部网式过滤器及田间滴灌管网进行反冲洗保养', sort: 7, creator: '王海峰', createTime: '2026-10-07 15:40:00' },
-    { id: '8', name: '农田气象监测设备巡检', desc: '对物联网自动气象站传感器及太阳能供电系统日常巡检', sort: 8, creator: '林晓东', createTime: '2026-10-06 09:10:00' },
-    { id: '9', name: '智能大棚补光灯控制', desc: '阴雨天及育苗期智能LED补光灯自动开关与光照调节', sort: 9, creator: '刘桂英', createTime: '2026-10-05 16:20:00' },
-    { id: '10', name: '有机肥深施与翻压', desc: '基地土壤改良阶段腐熟农家有机肥均匀撒施与深翻作业', sort: 10, creator: '郑志强', createTime: '2026-10-04 11:00:00' },
-  ]);
+  const [jobTypesList, setJobTypesList] = useState(INITIAL_JOB_TYPES);
 
   // 基础资料管理 - 生资类型 States (Matching image.png screenshot 1:1)
   const [materialTypeSearchName, setMaterialTypeSearchName] = useState('');
@@ -3285,18 +3266,7 @@ export default function App() {
   const [showBatchDeleteMaterialTypeModal, setShowBatchDeleteMaterialTypeModal] = useState(false);
   const emptyMaterialTypeForm = { name: '', desc: '', sort: 1, creator: '张三' };
   const [materialTypeForm, setMaterialTypeForm] = useState(emptyMaterialTypeForm);
-  const [materialTypesList, setMaterialTypesList] = useState([
-    { id: '1', name: '水溶性复合肥类', desc: '富含大量元素及中微量元素的高效滴灌水溶肥料', sort: 1, creator: '陈建明', createTime: '2026-10-13 10:30:00' },
-    { id: '2', name: '生物杀菌农药', desc: '用于防治中草药根腐病及霜霉病的纯天然生物制剂', sort: 2, creator: '魏明华', createTime: '2026-10-12 15:20:00' },
-    { id: '3', name: '有机腐殖酸基质', desc: '用于大棚穴盘育苗及多花黄精种植的优质改良基质', sort: 3, creator: '黄立新', createTime: '2026-10-12 09:10:00' },
-    { id: '4', name: '植物生长调节剂', desc: '促进根系发育与抗旱保苗的天然芸苔素内酯', sort: 4, creator: '张建国', createTime: '2026-10-11 14:00:00' },
-    { id: '5', name: '农用降解地膜', desc: '环保可自然降解的多花黄精覆膜种植专用聚乳酸地膜', sort: 5, creator: '郭志强', createTime: '2026-10-10 16:45:00' },
-    { id: '6', name: '中草药优质种子', desc: '多花黄精三年生繁育壮苗与脱毒核心种薯原种', sort: 6, creator: '许玲霞', createTime: '2026-10-09 11:20:00' },
-    { id: '7', name: '微滴灌管配件', desc: '压力补偿式滴头、PE主管及过滤器反冲洗阀门组件', sort: 7, creator: '王海峰', createTime: '2026-10-08 08:50:00' },
-    { id: '8', name: '缓释控释肥料', desc: '长效控释氮磷钾复合肥，满足中药材全周期养分需求', sort: 8, creator: '林晓东', createTime: '2026-10-07 14:15:00' },
-    { id: '9', name: '杀虫灯诱虫剂', desc: '太阳能频振式杀虫灯专用高效引诱剂及粘虫板', sort: 9, creator: '刘桂英', createTime: '2026-10-06 10:20:00' },
-    { id: '10', name: '土壤酸碱度调节剂', desc: '改良红壤酸碱度与活化土壤微生物菌群专用调理剂', sort: 10, creator: '郑志强', createTime: '2026-10-05 16:00:00' },
-  ]);
+  const [materialTypesList, setMaterialTypesList] = useState(INITIAL_MATERIAL_TYPES);
 
   // 基础资料管理 - 作物档案 States
   const [cropSearchName, setCropSearchName] = useState('');
@@ -20867,15 +20837,16 @@ export default function App() {
 
                 {/* 选项 */}
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-700 whitespace-nowrap">选项:</span>
+                  <span className="text-slate-700 whitespace-nowrap">创建人:</span>
                   <select 
                     value={operationMethodSearchOption}
                     onChange={(e) => setOperationMethodSearchOption(e.target.value)}
                     className="bg-white border border-slate-300 rounded px-3 py-1 text-xs text-slate-400 w-56 focus:outline-none focus:border-blue-500 cursor-pointer"
                   >
-                    <option value="全部" className="text-slate-700">请选择</option>
-                    <option value="智能滴灌" className="text-slate-700">智能滴灌</option>
-                    <option value="植保喷淋" className="text-slate-700">植保喷淋</option>
+                    <option value="全部" className="text-slate-700">全部创建人</option>
+                    {operationMethodCreatorOptions(operationMethodsList).map((opt) => (
+                      <option key={opt.value} value={opt.value} className="text-slate-700">{opt.label}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -20922,6 +20893,14 @@ export default function App() {
                 </div>
               </div>
 
+              {(() => { const sum = summarizeOperationMethods(filterOperationMethods(operationMethodsList, operationMethodSearchName, operationMethodSearchOption, operationMethodSearchDateRange)); return (
+                <StatsSummaryBar entries={[
+                  { label: '筛选后作业方式', value: `${sum.total} 条` },
+                  { label: '创建人', value: `${sum.creators} 人` },
+                  { label: '最近创建', value: sum.latestDate },
+                ]} />
+              ); })()}
+
               {/* Table */}
               <div className="overflow-x-auto rounded border border-slate-200">
                 <table className="w-full text-left border-collapse">
@@ -20937,11 +20916,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
-                    {operationMethodsList
-                      .filter(item => {
-                        const matchName = !operationMethodSearchName || item.name.includes(operationMethodSearchName);
-                        return matchName;
-                      })
+                    {filterOperationMethods(operationMethodsList, operationMethodSearchName, operationMethodSearchOption, operationMethodSearchDateRange)
                       .map((item, index) => (
                         <tr key={item.id} className="hover:bg-[#fafafa] transition-all">
                           <td className="p-3 text-center text-slate-500">{index + 1}</td>
@@ -21028,15 +21003,16 @@ export default function App() {
 
                 {/* 选项 */}
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-700 whitespace-nowrap">选项:</span>
+                  <span className="text-slate-700 whitespace-nowrap">创建人:</span>
                   <select 
                     value={jobTypeSearchOption}
                     onChange={(e) => setJobTypeSearchOption(e.target.value)}
                     className="bg-white border border-slate-300 rounded px-3 py-1 text-xs text-slate-400 w-56 focus:outline-none focus:border-blue-500 cursor-pointer"
                   >
-                    <option value="全部" className="text-slate-700">请选择</option>
-                    <option value="作业类型1" className="text-slate-700">作业类型1</option>
-                    <option value="作业类型2" className="text-slate-700">作业类型2</option>
+                    <option value="全部" className="text-slate-700">全部创建人</option>
+                    {jobTypeCreatorOptions(jobTypesList).map((opt) => (
+                      <option key={opt.value} value={opt.value} className="text-slate-700">{opt.label}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -21103,6 +21079,14 @@ export default function App() {
                 </button>
               </div>
 
+              {(() => { const sum = summarizeJobTypes(filterJobTypes(jobTypesList, jobTypeSearchName, jobTypeSearchOption, jobTypeSearchDateRange)); return (
+                <StatsSummaryBar entries={[
+                  { label: '筛选后作业类型', value: `${sum.total} 条` },
+                  { label: '创建人', value: `${sum.creators} 人` },
+                  { label: '最近创建', value: sum.latestDate },
+                ]} />
+              ); })()}
+
               {/* Data Table */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
@@ -21118,13 +21102,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {jobTypesList
-                      .filter(item => {
-                        if (jobTypeSearchName && !item.name.includes(jobTypeSearchName)) return false;
-                        if (jobTypeSearchOption !== '全部' && item.name !== jobTypeSearchOption) return false;
-                        return true;
-                      })
-                      .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
+                    {filterJobTypes(jobTypesList, jobTypeSearchName, jobTypeSearchOption, jobTypeSearchDateRange)
                       .map((item, index) => {
                         return (
                           <tr key={item.id} className="hover:bg-slate-50 transition-colors">
@@ -21218,16 +21196,16 @@ export default function App() {
 
                 {/* 选项 */}
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-700 whitespace-nowrap">选项:</span>
+                  <span className="text-slate-700 whitespace-nowrap">创建人:</span>
                   <select 
                     value={materialTypeSearchOption}
                     onChange={(e) => setMaterialTypeSearchOption(e.target.value)}
                     className="bg-white border border-slate-300 rounded px-3 py-1 text-xs text-slate-400 w-56 focus:outline-none focus:border-blue-500 cursor-pointer"
                   >
-                    <option value="全部" className="text-slate-700">请选择</option>
-                    <option value="生资类型1" className="text-slate-700">生资类型1</option>
-                    <option value="生资类型2" className="text-slate-700">生资类型2</option>
-                    <option value="生资类型3" className="text-slate-700">生资类型3</option>
+                    <option value="全部" className="text-slate-700">全部创建人</option>
+                    {materialTypeCreatorOptions(materialTypesList).map((opt) => (
+                      <option key={opt.value} value={opt.value} className="text-slate-700">{opt.label}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -21294,6 +21272,14 @@ export default function App() {
                 </button>
               </div>
 
+              {(() => { const sum = summarizeMaterialTypes(filterMaterialTypes(materialTypesList, materialTypeSearchName, materialTypeSearchOption, materialTypeSearchDateRange)); return (
+                <StatsSummaryBar entries={[
+                  { label: '筛选后生资类型', value: `${sum.total} 条` },
+                  { label: '创建人', value: `${sum.creators} 人` },
+                  { label: '最近创建', value: sum.latestDate },
+                ]} />
+              ); })()}
+
               {/* Data Table matching screenshot headers & style 1:1 */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
@@ -21309,13 +21295,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {materialTypesList
-                      .filter(item => {
-                        if (materialTypeSearchName && !item.name.includes(materialTypeSearchName)) return false;
-                        if (materialTypeSearchOption !== '全部' && item.name !== materialTypeSearchOption) return false;
-                        return true;
-                      })
-                      .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
+                    {filterMaterialTypes(materialTypesList, materialTypeSearchName, materialTypeSearchOption, materialTypeSearchDateRange)
                       .map((item, index) => {
                         return (
                           <tr key={item.id} className="hover:bg-slate-50 transition-colors">

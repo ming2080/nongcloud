@@ -933,3 +933,55 @@ export interface OperationLogSummary {
   users: number;
   modules: number;
 }
+
+/** 基础资料管理作业方式 / 作业类型 / 生资类型三页相关类型 */
+export interface OperationMethodItem {
+  id: string;
+  name: string;
+  desc: string;
+  sort: number;
+  creator: string;
+  createTime: string;
+}
+
+export interface OperationMethodSummary {
+  total: number;
+  /** 创建人数（去重） */
+  creators: number;
+  /** 最近创建日期 YYYY-MM-DD，无数据时为 — */
+  latestDate: string;
+}
+
+export interface JobTypeItem {
+  id: string;
+  name: string;
+  desc: string;
+  sort: number;
+  creator: string;
+  createTime: string;
+}
+
+export interface JobTypeSummary {
+  total: number;
+  /** 创建人数（去重） */
+  creators: number;
+  /** 最近创建日期 YYYY-MM-DD，无数据时为 — */
+  latestDate: string;
+}
+
+export interface MaterialTypeItem {
+  id: string;
+  name: string;
+  desc: string;
+  sort: number;
+  creator: string;
+  createTime: string;
+}
+
+export interface MaterialTypeSummary {
+  total: number;
+  /** 创建人数（去重） */
+  creators: number;
+  /** 最近创建日期 YYYY-MM-DD，无数据时为 — */
+  latestDate: string;
+}
