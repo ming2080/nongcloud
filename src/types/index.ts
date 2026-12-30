@@ -867,3 +867,69 @@ export interface ProjectStatSummary {
   /** 种植计划完成率 %，保留一位小数 */
   planRate: number;
 }
+
+/** 任务类型 / 设备下发日志 / 操作日志三页相关类型 */
+export interface TaskTypeItem {
+  id: string;
+  /** 任务类型编码，如 TT-20261012-01 */
+  code: string;
+  name: string;
+  desc: string;
+  sort: number;
+  creator: string;
+  createTime: string;
+}
+
+export interface TaskTypeSummary {
+  total: number;
+  /** 创建人数（去重） */
+  creators: number;
+  /** 最近创建日期 YYYY-MM-DD，无数据时为 — */
+  latestDate: string;
+}
+
+export interface DispatchLogItem {
+  id: string;
+  /** 下发设备 */
+  device: string;
+  /** 下发任务类型 */
+  taskType: string;
+  content: string;
+  returnMsg: string;
+  retryCount: number;
+  retryTime: string;
+  status: string;
+  operator: string;
+  time: string;
+}
+
+export interface DispatchLogSummary {
+  total: number;
+  success: number;
+  /** 下发成功率 %，保留一位小数 */
+  successRate: number;
+  /** 涉及设备数（去重） */
+  devices: number;
+  retries: number;
+}
+
+export interface OperationLogItem {
+  id: string;
+  /** 所属组织 */
+  org: string;
+  user: string;
+  ip: string;
+  /** 操作模块 */
+  module: string;
+  /** 操作类型 */
+  type: string;
+  content: string;
+  time: string;
+}
+
+export interface OperationLogSummary {
+  total: number;
+  organizations: number;
+  users: number;
+  modules: number;
+}

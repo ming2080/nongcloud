@@ -43,6 +43,9 @@ import { INITIAL_SEMI_IRRIGATION, semiIrrigationTaskOptions, filterSemiIrrigatio
 import { REGION_STATS, regionStatOptions, filterRegionStats, summarizeRegionStats } from './data/regionStats';
 import { PROJECT_STATS, projectStatAreaOptions, filterProjectStats, summarizeProjectStats } from './data/projectStats';
 import { StatsSummaryBar } from './components/StatsSummaryBar';
+import { INITIAL_TASK_TYPES, taskTypeNameOptions, filterTaskTypes, summarizeTaskTypes } from './data/taskTypes';
+import { INITIAL_DISPATCH_LOGS, dispatchTypeOptions, filterDispatchLogs, summarizeDispatchLogs } from './data/dispatchLogs';
+import { INITIAL_OPERATION_LOGS, operationModuleOptions, filterOperationLogs, summarizeOperationLogs } from './data/operationLogs';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -3053,18 +3056,7 @@ export default function App() {
   });
 
   // Task Types List (任务类型 - Matching screenshot image.png 1:1)
-  const [taskTypesList, setTaskTypesList] = useState([
-    { id: '1', code: 'TT-20261012-01', name: '智能灌溉作业', desc: '电磁阀轮灌控制、管网压力检测与滴灌管道冲洗', sort: 1, creator: '陈建明', createTime: '2026-10-12 14:30:00' },
-    { id: '2', code: 'TT-20261012-02', name: '水肥一体化施肥', desc: '液体有机肥水肥定量配比与精准多阶段灌施', sort: 2, creator: '王海峰', createTime: '2026-10-12 10:15:00' },
-    { id: '3', code: 'TT-20261011-01', name: '气象墒情巡检', desc: '传感器数据校准、土壤湿度与农田微气象巡检监测', sort: 3, creator: '钱晓霞', createTime: '2026-10-11 16:20:00' },
-    { id: '4', code: 'TT-20261011-02', name: '无人机植保巡查', desc: '多光谱航拍长势评估、病虫害早期预警与NDVI分析', sort: 4, creator: '魏明华', createTime: '2026-10-11 09:45:00' },
-    { id: '5', code: 'TT-20261010-01', name: '泵站电气维护', desc: '变频水泵机组巡检、控制柜备用电源与供电线路检测', sort: 5, creator: '刘志强', createTime: '2026-10-10 15:10:00' },
-    { id: '6', code: 'TT-20261009-01', name: '温室环控管理', desc: '遮阳网电机、环流风机与高压微雾降温系统例行检修', sort: 6, creator: '周建国', createTime: '2026-10-09 11:30:00' },
-    { id: '7', code: 'TT-20261008-01', name: '水质定量检测', desc: '灌溉水源pH值、EC电导率及悬浮物定点采样检测', sort: 7, creator: '郭丽丽', createTime: '2026-10-08 14:00:00' },
-    { id: '8', code: 'TT-20261007-01', name: '物联网设备校准', desc: '阀门控制器无线信道排查与传感终端Firmware固件升降级', sort: 8, creator: '张正伟', createTime: '2026-10-07 08:50:00' },
-    { id: '9', code: 'TT-20261006-01', name: '土壤EC盐分检测', desc: '全域多点土壤电导率与盐渍化程度速测及改良评估', sort: 9, creator: '林芳', createTime: '2026-10-06 13:20:00' },
-    { id: '10', code: 'TT-20261005-01', name: '大棚温室通风排湿', desc: '连栋温室顶窗侧窗联动开启、除湿风机定时与湿度联动', sort: 10, creator: '吴强', createTime: '2026-10-05 09:10:00' },
-  ]);
+  const [taskTypesList, setTaskTypesList] = useState(INITIAL_TASK_TYPES);
 
   const [taskTypeSearchName, setTaskTypeSearchName] = useState('');
   const [taskTypeSearchSelect, setTaskTypeSearchSelect] = useState('全部');
@@ -3083,35 +3075,13 @@ export default function App() {
   const [dispatchSearchDateRange, setDispatchSearchDateRange] = useState('');
   const [showDispatchDetailModal, setShowDispatchDetailModal] = useState(false);
   const [selectedDispatchItem, setSelectedDispatchItem] = useState<any | null>(null);
-  const [deviceDispatchLogs, setDeviceDispatchLogs] = useState([
-    { id: '1', device: '1号大棚水肥一体机控制柜', taskType: '水肥一体化配比', content: '下发第2轮高活性有机水肥混肥指令 (EC 1.8mS/cm, pH 6.5)', returnMsg: 'ACK 0x00 混肥吸肥泵启动成功，时延10ms', retryCount: 0, retryTime: '-', status: '成功', operator: '陈建明', time: '2026-10-12 16:45:10' },
-    { id: '2', device: '多花黄精核心区灌溉基站', taskType: '智能灌溉下发', content: '下发轮灌组A区3阀同启与管道压力3.5kg配给策略', returnMsg: 'ACK 0x00 阀门已开启，压力平衡检测正常', retryCount: 0, retryTime: '-', status: '成功', operator: '王海峰', time: '2026-10-12 14:30:00' },
-    { id: '3', device: '土壤气象多参数网关站#01', taskType: '传感器校准', content: '下发20cm/40cm深度土壤湿度及气压传感校准参数', returnMsg: 'ACK 0x00 校准参数存储成功，相对误差<1.2%', retryCount: 0, retryTime: '-', status: '成功', operator: '钱晓霞', time: '2026-10-12 10:15:22' },
-    { id: '4', device: '植保无人机多光谱地面站', taskType: '无人机航线指令', content: '下发大红袍茶园病虫害光谱扫描航线与激光测距阈值', returnMsg: 'ACK 0x00 航线数据接收无误，准备就绪', retryCount: 0, retryTime: '-', status: '成功', operator: '魏明华', time: '2026-10-11 16:20:00' },
-    { id: '5', device: '育苗温室微雾降温控制终端', taskType: '温室降温防霜', content: '下发高压微喷雾化降温3分钟与环流风机联动指令', returnMsg: 'ACK 0x00 继电器动作正常，微雾泵已启动', retryCount: 0, retryTime: '-', status: '成功', operator: '刘志强', time: '2026-10-11 11:05:40' },
-    { id: '6', device: '2号大棚离心泵变频控制柜', taskType: '阀门故障复位', content: '下发2号电磁阀过流报警复位与重新自检指令', returnMsg: 'ACK 0x00 复位成功，阀芯密封圈检测通过', retryCount: 0, retryTime: '-', status: '成功', operator: '黄立新', time: '2026-10-11 09:45:00' },
-    { id: '7', device: '武夷山茶园坡面管道控制节点', taskType: '微喷定时轮灌', content: '下发坡面茶园3号微喷区定时补水30min参数', returnMsg: 'ACK 0x00 管道水压稳定于2.8kg，开始计时', retryCount: 0, retryTime: '-', status: '成功', operator: '周建国', time: '2026-10-10 15:10:18' },
-    { id: '8', device: '物联网主控无线通信网关', taskType: '设备固件升级', content: '下发4G/LoRa双模网关Firmware v3.2.5系统更新包', returnMsg: 'ACK 0x00 固件校验通过，系统重载成功', retryCount: 0, retryTime: '-', status: '成功', operator: '张正伟', time: '2026-10-10 08:30:00' },
-    { id: '9', device: '连栋温室遮阳与风机控制柜', taskType: '环境控制', content: '下发外遮阳网展开70%与侧窗电动卷膜开度指令', returnMsg: 'ACK 0x00 限位开关正常，行程到位', retryCount: 0, retryTime: '-', status: '成功', operator: '郭丽丽', time: '2026-10-09 14:00:15' },
-    { id: '10', device: '水质定点在线检测采样终端', taskType: '水质定量检测', content: '下发灌溉水源pH/EC电导率在线自动采样与比对指令', returnMsg: 'ACK 0x00 水质分析完成，pH: 6.8, EC: 1.25', retryCount: 0, retryTime: '-', status: '成功', operator: '钱晓霞', time: '2026-10-09 11:30:00' },
-  ]);
+  const [deviceDispatchLogs, setDeviceDispatchLogs] = useState(INITIAL_DISPATCH_LOGS);
 
   // Operation Logs State (操作日志 - Realistic Chinese Agricultural IoT Logs Descending)
   const [opLogSearchContent, setOpLogSearchContent] = useState('');
   const [opLogSearchModule, setOpLogSearchModule] = useState('全部');
   const [opLogSearchDateRange, setOpLogSearchDateRange] = useState('');
-  const [opLogsList, setOpLogsList] = useState([
-    { id: '1', org: '福建武夷山智慧农业科技股份有限公司', user: 'admin', ip: '192.168.1.103', module: '系统管理', type: '登录', content: 'admin超级管理员登录控制台主站', time: '2026-10-13 08:45:12' },
-    { id: '2', org: '武夷山多花黄精中药材示范基地', user: 'chenjianming', ip: '192.168.1.108', module: '智能灌溉', type: '修改', content: 'chenjianming调整黄精1号地块轮灌组电磁阀水压平衡策略', time: '2026-10-12 16:30:00' },
-    { id: '3', org: '邵武高标准数字农田物联网中心', user: 'wanghaifeng', ip: '192.168.1.112', module: '任务管理', type: '下发', content: 'wanghaifeng下发气象墒情巡检与传感器数据校准作业', time: '2026-10-12 14:15:22' },
-    { id: '4', org: '泉州阳光玫瑰葡萄现代园区', user: 'zhangsan', ip: '192.168.1.105', module: '登录', type: '登录', content: 'zhangsan登录智能农事移动APP端', time: '2026-10-12 10:20:00' },
-    { id: '5', org: '福建武夷山智慧农业科技股份有限公司', user: 'qianxiaoxia', ip: '192.168.1.115', module: '生产管理', type: '新增', content: 'qianxiaoxia录入新到货高纯度氨基酸水溶肥生资数据', time: '2026-10-11 15:40:10' },
-    { id: '6', org: '武夷山多花黄精中药材示范基地', user: 'weiminghua', ip: '192.168.1.120', module: '设备管理', type: '配置', content: 'weiminghua配置4G/LoRa双模网关Firmware升级包', time: '2026-10-11 11:10:00' },
-    { id: '7', org: '邵武高标准数字农田物联网中心', user: 'liuzhiqiang', ip: '192.168.1.118', module: '智能灌溉', type: '下发', content: 'liuzhiqiang下发2号温室大棚高压微雾降温联动指令', time: '2026-10-10 16:25:30' },
-    { id: '8', org: '福建武夷山智慧农业科技股份有限公司', user: 'guolili', ip: '192.168.1.125', module: '地图管理', type: '修改', content: 'guolili调整忠仑公园电子围栏区域地理坐标系', time: '2026-10-10 09:30:00' },
-    { id: '9', org: '泉州阳光玫瑰葡萄现代园区', user: 'zhangzhengwei', ip: '192.168.1.130', module: '设备管理', type: '新增', content: 'zhangzhengwei绑定新激活的土壤多深度墒情传感器#08', time: '2026-10-09 14:00:15' },
-    { id: '10', org: '武夷山多花黄精中药材示范基地', user: 'huanglixin', ip: '192.168.1.132', module: '任务管理', type: '验收', content: 'huanglixin完成大红袍茶园水肥管网压力测试任务验收', time: '2026-10-08 10:15:00' },
-  ]);
+  const [opLogsList, setOpLogsList] = useState(INITIAL_OPERATION_LOGS);
 
   // Alarm Logs State (警报日志 - Matching screenshot image.png 1:1)
   const [alarmSearchDevice, setAlarmSearchDevice] = useState('');
@@ -19103,10 +19073,7 @@ export default function App() {
                     className="bg-white border border-slate-300 rounded px-3 py-1 text-xs text-slate-400 w-56 focus:outline-none focus:border-blue-500 cursor-pointer"
                   >
                     <option value="全部" className="text-slate-700">请选择</option>
-                    <option value="作业类型1" className="text-slate-700">作业类型1</option>
-                    <option value="作业类型2" className="text-slate-700">作业类型2</option>
-                    <option value="巡检类" className="text-slate-700">巡检类</option>
-                    <option value="施肥类" className="text-slate-700">施肥类</option>
+                    {taskTypeNameOptions(taskTypesList).map((opt) => (<option key={opt.value} value={opt.value} className="text-slate-700">{opt.label}</option>))}
                   </select>
                 </div>
 
@@ -19215,6 +19182,14 @@ export default function App() {
                 </div>
               </div>
 
+              {(() => { const sum = summarizeTaskTypes(filterTaskTypes(taskTypesList, taskTypeSearchName, taskTypeSearchSelect)); return (
+                <StatsSummaryBar entries={[
+                  { label: '筛选后任务类型', value: `${sum.total} 条` },
+                  { label: '创建人', value: `${sum.creators} 人` },
+                  { label: '最近创建', value: sum.latestDate },
+                ]} />
+              ); })()}
+
               {/* Data Table matching screenshot headers & style 1:1 */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
@@ -19230,13 +19205,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {taskTypesList
-                      .filter(item => {
-                        if (taskTypeSearchName && !item.name.includes(taskTypeSearchName)) return false;
-                        if (taskTypeSearchSelect !== '全部' && item.name !== taskTypeSearchSelect) return false;
-                        return true;
-                      })
-                      .sort((a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime())
+                    {filterTaskTypes(taskTypesList, taskTypeSearchName, taskTypeSearchSelect)
                       .map((item, index) => {
                         return (
                           <tr key={item.id} className="hover:bg-slate-50 transition-colors">
@@ -19364,12 +19333,7 @@ export default function App() {
                       className="w-48 bg-white border border-slate-300 rounded pl-2.5 pr-8 py-1 text-xs text-slate-700 focus:outline-none focus:border-blue-500 appearance-none cursor-pointer"
                     >
                       <option value="全部">请选择</option>
-                      <option value="定时灌溉任务">定时灌溉任务</option>
-                      <option value="定量灌溉">定量灌溉</option>
-                      <option value="水肥一体化配比">水肥一体化配比</option>
-                      <option value="传感器校准">传感器校准</option>
-                      <option value="半智能灌溉">半智能灌溉</option>
-                      <option value="环境控制">环境控制</option>
+                      {dispatchTypeOptions(deviceDispatchLogs).map((opt) => (<option key={opt.value} value={opt.value}>{opt.label}</option>))}
                     </select>
                     <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">∨</span>
                   </div>
@@ -19445,6 +19409,16 @@ export default function App() {
                 </div>
               </div>
 
+              {(() => { const sum = summarizeDispatchLogs(filterDispatchLogs(deviceDispatchLogs, dispatchSearchDevice, dispatchSearchType)); return (
+                <StatsSummaryBar entries={[
+                  { label: '筛选后下发日志', value: `${sum.total} 条` },
+                  { label: '成功', value: `${sum.success} 条`, tone: 'text-emerald-600' },
+                  { label: '成功率', value: `${sum.successRate}%`, tone: 'text-emerald-600' },
+                  { label: '涉及设备', value: `${sum.devices} 台` },
+                  { label: '重试合计', value: `${sum.retries} 次` },
+                ]} />
+              ); })()}
+
               {/* Data Table matching screenshot headers & style 1:1 */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
@@ -19464,13 +19438,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {deviceDispatchLogs
-                      .filter(item => {
-                        if (dispatchSearchDevice && !item.device.includes(dispatchSearchDevice) && !item.content.includes(dispatchSearchDevice)) return false;
-                        if (dispatchSearchType !== '全部' && item.taskType !== dispatchSearchType) return false;
-                        return true;
-                      })
-                      .sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime())
+                    {filterDispatchLogs(deviceDispatchLogs, dispatchSearchDevice, dispatchSearchType)
                       .map((item, index) => {
                         return (
                           <tr key={item.id} className="hover:bg-slate-50 transition-colors">
@@ -22016,12 +21984,7 @@ export default function App() {
                       className="bg-white border border-slate-300 rounded pl-3 pr-8 py-1 text-xs text-slate-400 w-56 focus:outline-none focus:border-blue-500 cursor-pointer appearance-none"
                     >
                       <option value="全部" className="text-slate-700">请选择</option>
-                      <option value="登录" className="text-slate-700">登录</option>
-                      <option value="智能灌溉" className="text-slate-700">智能灌溉</option>
-                      <option value="任务管理" className="text-slate-700">任务管理</option>
-                      <option value="设备管理" className="text-slate-700">设备管理</option>
-                      <option value="生产管理" className="text-slate-700">生产管理</option>
-                      <option value="地图管理" className="text-slate-700">地图管理</option>
+                      {operationModuleOptions(opLogsList).map((opt) => (<option key={opt.value} value={opt.value} className="text-slate-700">{opt.label}</option>))}
                     </select>
                     <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-xs">∨</span>
                   </div>
@@ -22078,6 +22041,15 @@ export default function App() {
                 <button onClick={() => alert('列设置')} title="列设置" className="p-1 hover:text-slate-800 rounded transition-all cursor-pointer">⚙️</button>
               </div>
 
+              {(() => { const sum = summarizeOperationLogs(filterOperationLogs(opLogsList, opLogSearchContent, opLogSearchModule)); return (
+                <StatsSummaryBar entries={[
+                  { label: '筛选后操作日志', value: `${sum.total} 条` },
+                  { label: '涉及组织', value: `${sum.organizations} 个` },
+                  { label: '操作用户', value: `${sum.users} 人` },
+                  { label: '操作模块', value: `${sum.modules} 个` },
+                ]} />
+              ); })()}
+
               {/* Data Table */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs whitespace-nowrap">
@@ -22094,13 +22066,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {opLogsList
-                      .filter(item => {
-                        if (opLogSearchContent && !item.content.includes(opLogSearchContent) && !item.user.includes(opLogSearchContent)) return false;
-                        if (opLogSearchModule !== '全部' && item.module !== opLogSearchModule) return false;
-                        return true;
-                      })
-                      .sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime())
+                    {filterOperationLogs(opLogsList, opLogSearchContent, opLogSearchModule)
                       .map((item, index) => {
                         return (
                           <tr key={item.id} className="hover:bg-slate-50 transition-colors">
