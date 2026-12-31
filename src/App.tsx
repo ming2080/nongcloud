@@ -49,6 +49,9 @@ import { INITIAL_OPERATION_LOGS, operationModuleOptions, filterOperationLogs, su
 import { INITIAL_OPERATION_METHODS, operationMethodCreatorOptions, filterOperationMethods, summarizeOperationMethods } from './data/baseOperationMethods';
 import { INITIAL_JOB_TYPES, jobTypeCreatorOptions, filterJobTypes, summarizeJobTypes } from './data/baseJobTypes';
 import { INITIAL_MATERIAL_TYPES, materialTypeCreatorOptions, filterMaterialTypes, summarizeMaterialTypes } from './data/baseMaterialTypes';
+import { INITIAL_DEVICE_CONFIG_UPGRADES, deviceConfigTypeOptions, filterDeviceConfigUpgrades, summarizeDeviceConfigUpgrades } from './data/deviceConfigUpgrades';
+import { INITIAL_ANOMALY_DEVICES, anomalyParentOptions, filterAnomalyDevices, summarizeAnomalyDevices } from './data/anomalyDevices';
+import { INITIAL_AI_ALERTS, aiAlertTypeOptions, filterAiAlerts, summarizeAiAlerts } from './data/aiAlerts';
 
 const initialDeviceTypes = [
   { id: '1', name: '物联网灌溉控制器', code: 'Z00002303', category: '主设备', version: 'V1.3.0.1', superior: 'LOAR基站', note: '二级设备类型' },
@@ -3750,18 +3753,7 @@ export default function App() {
   const [playingVideoDevice, setPlayingVideoDevice] = useState<any | null>(null);
 
   // Device Config Upgrade State
-  const [deviceConfigUpgrades, setDeviceConfigUpgrades] = useState([
-    { id: '1', name: '基站中心1号', type: 'LORA基站', serial: 'SN-LORA-01', version: '1.11', serverIp: '192.168.0.100', port: '8080', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-08 17:15:30', lastConfigurer: 'admin', lastConfigTime: '2026-10-08 17:12:20' },
-    { id: '2', name: '基站中心2号', type: 'LORA基站', serial: 'SN-LORA-02', version: '1.11', serverIp: '192.168.0.100', port: '32863', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-08 16:45:12', lastConfigurer: 'admin', lastConfigTime: '2026-10-08 16:41:01' },
-    { id: '3', name: '总水源阀门', type: '灌溉控制器', serial: 'SN-VALVE-01', version: '1.11', serverIp: '192.168.0.100', port: '32863', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-08 14:10:00', lastConfigurer: 'admin', lastConfigTime: '2026-10-08 14:00:00' },
-    { id: '4', name: '光照传感器', type: '传感器', serial: 'SN-LIGHT-01', version: '1.11', serverIp: '192.168.0.100', port: '32863', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-08 10:05:11', lastConfigurer: 'admin', lastConfigTime: '2026-10-08 10:00:00' },
-    { id: '5', name: '气压传感器', type: '传感器', serial: 'SN-PRESS-01', version: '1.11', serverIp: '192.168.0.100', port: '41122', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-07 15:30:20', lastConfigurer: 'admin', lastConfigTime: '2026-10-07 15:15:13' },
-    { id: '6', name: '水压传感器', type: '传感器', serial: 'SN-WATER-01', version: '1.11', serverIp: '192.168.0.100', port: '41122', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-07 11:20:00', lastConfigurer: 'admin', lastConfigTime: '2026-10-07 11:30:13' },
-    { id: '7', name: '温度传感器', type: '传感器', serial: 'SN-TEMP-01', version: '1.11', serverIp: '192.168.0.100', port: '32863', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-06 16:12:45', lastConfigurer: 'admin', lastConfigTime: '2026-10-06 16:00:13' },
-    { id: '8', name: 'X35阀门', type: '灌溉控制器', serial: 'SN-VALVE-35', version: '1.11', serverIp: '192.168.0.100', port: '32863', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-06 09:44:12', lastConfigurer: 'admin', lastConfigTime: '2026-10-06 09:10:13' },
-    { id: '9', name: 'X31阀门', type: '灌溉控制器', serial: 'SN-VALVE-31', version: '1.11', serverIp: '192.168.0.100', port: '32863', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-05 14:22:30', lastConfigurer: 'admin', lastConfigTime: '2026-10-05 14:15:13' },
-    { id: '10', name: 'X32阀门', type: '灌溉控制器', serial: 'SN-VALVE-32', version: '1.11', serverIp: '192.168.0.100', port: '32863', lastUpgrader: 'admin', lastUpgradeTime: '2026-10-04 10:15:00', lastConfigurer: 'admin', lastConfigTime: '2026-10-04 10:00:13' },
-  ]);
+  const [deviceConfigUpgrades, setDeviceConfigUpgrades] = useState(INITIAL_DEVICE_CONFIG_UPGRADES);
   const [cfgSearchName, setCfgSearchName] = useState('');
   const [cfgSearchOption, setCfgSearchOption] = useState('全部');
   const [cfgSearchDate, setCfgSearchDate] = useState('');
@@ -3772,32 +3764,14 @@ export default function App() {
   const [showBatchConfigModal, setShowBatchConfigModal] = useState(false);
 
   // Device Anomaly Monitoring State
-  const [anomalyDevices, setAnomalyDevices] = useState([
-    { id: '1', name: '黄精土壤湿度传感器', serial: 'HJ-A1-SEN-01', parentName: '黄精1号基站', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-08 18:05:13', offlineDuration: 0 },
-    { id: '2', name: '金线莲B1大棚空气温湿度传感器', serial: 'JL-B1-SEN-02', parentName: '金线莲智能控制箱', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-08 17:03:22', offlineDuration: 0 },
-    { id: '3', name: '茯苓C2菌棒区光照强度传感器', serial: 'FL-C2-SEN-03', parentName: '茯苓微灌控制器', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-08 15:58:45', offlineDuration: 0 },
-    { id: '4', name: '厚朴D1山地土壤温度传感器', serial: 'HP-D1-SEN-04', parentName: '厚朴环境调控终端', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-08 14:55:30', offlineDuration: 0 },
-    { id: '5', name: '淫羊藿E1遮阴区光照传感器', serial: 'YY-E1-SEN-05', parentName: '淫羊藿水肥一体机', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-08 11:52:15', offlineDuration: 0 },
-    { id: '6', name: '三七F1育苗基地CO2浓度传感器', serial: 'SQ-F1-SEN-06', parentName: '三七温室监控站', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-07 16:49:08', offlineDuration: 0 },
-    { id: '7', name: '土壤pH传感器', serial: 'HZ-G1-SEN-07', parentName: '智能灌溉站', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-07 10:10:13', offlineDuration: 13 },
-    { id: '8', name: '风速传感器', serial: 'GL-H2-SEN-08', parentName: '气象监测站', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-06 15:10:13', offlineDuration: 18 },
-    { id: '9', name: '铁皮石斛I3组培室湿度传感器', serial: 'TP-I3-SEN-09', parentName: '组培室环境控制器', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-05 11:10:13', offlineDuration: 160 },
-    { id: '10', name: '灵芝K1菌棚温湿度传感器', serial: 'LZ-K1-SEN-10', parentName: '灵芝智能培育柜', location: '福建省邵武市和平镇坎下村中药材示范基地', lastOnlineTime: '2026-10-04 10:56:13', offlineDuration: 165 },
-  ]);
+  const [anomalyDevices, setAnomalyDevices] = useState(INITIAL_ANOMALY_DEVICES);
   const [anomalyDevicesSearchName, setAnomalyDevicesSearchName] = useState('');
   const [anomalyDevicesSearchSuperior, setAnomalyDevicesSearchSuperior] = useState('全部');
   const [anomalyDevicesSearchDate, setAnomalyDevicesSearchDate] = useState('');
   const [viewingAnomalyDevice, setViewingAnomalyDevice] = useState<any | null>(null);
 
   // AI Alerts (AI预警) State
-  const [aiAlarms, setAiAlarms] = useState([
-    { id: '1', deviceName: '温室温湿度传感器', alarmName: '温度过高报警', alarmType: '高于阈值', attribute: '温度', currentValue: '30.5', triggerCondition: '警报值30.5℃，已大于您设置的值28℃', alarmTime: '2026-10-08 16:00:00', alarmStatus: '警报', processStatus: '待处理', processDescription: '-' },
-    { id: '2', deviceName: '光照强度传感器', alarmName: '光照不足报警', alarmType: '低于阈值', attribute: '光照', currentValue: '800', triggerCondition: '已恢复正常状态', alarmTime: '2026-10-08 15:05:00', alarmStatus: '正常', processStatus: '待处理', processDescription: '-' },
-    { id: '3', deviceName: '土壤墒情传感器', alarmName: '土壤过干报警', alarmType: '低于阈值', attribute: '土壤湿度', currentValue: '25%', triggerCondition: '警报值25%，已小于您设置的值30%', alarmTime: '2026-10-08 10:05:00', alarmStatus: '警报', processStatus: '已处理', processDescription: '已处理' },
-    { id: '4', deviceName: '自动灌溉控制器', alarmName: '水压过低报警', alarmType: '低于阈值', attribute: '水压', currentValue: '4.2', triggerCondition: '警报值4.2bar，已小于您设置的值5bar', alarmTime: '2026-10-07 12:05:00', alarmStatus: '警报', processStatus: '误报', processDescription: '设置错误' },
-    { id: '5', deviceName: 'CO2浓度传感器', alarmName: 'CO2浓度过低报警', alarmType: '低于阈值', attribute: 'CO2', currentValue: '350ppm', triggerCondition: '警报值350ppm，已小于您设置的值400ppm', alarmTime: '2026-10-07 10:05:00', alarmStatus: '警报', processStatus: '待处理', processDescription: '-' },
-    { id: '6', deviceName: '病虫害监测摄像头', alarmName: '发现叶斑病预警', alarmType: '图像识别异常', attribute: '视频分析', currentValue: '-', triggerCondition: 'AI识别到叶片有疑似褐斑病症状', alarmTime: '2026-10-06 10:05:00', alarmStatus: '警报', processStatus: '待处理', processDescription: '-' },
-  ]);
+  const [aiAlarms, setAiAlarms] = useState(INITIAL_AI_ALERTS);
   const [aiSearchDeviceName, setAiSearchDeviceName] = useState('');
   const [aiSearchAlarmType, setAiSearchAlarmType] = useState('全部');
   const [aiSearchDate, setAiSearchDate] = useState('');
@@ -14177,9 +14151,9 @@ export default function App() {
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none text-slate-700 transition-all"
                   >
                     <option value="全部">全部类型</option>
-                    <option value="LORA基站">LORA基站</option>
-                    <option value="灌溉控制器">灌溉控制器</option>
-                    <option value="传感器">传感器</option>
+                    {deviceConfigTypeOptions(deviceConfigUpgrades).map((opt) => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
                   </select>
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -14209,6 +14183,16 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {(() => { const sum = summarizeDeviceConfigUpgrades(filterDeviceConfigUpgrades(deviceConfigUpgrades, cfgSearchName, cfgSearchOption, cfgSearchDate)); return (
+              <StatsSummaryBar entries={[
+                { label: '筛选后设备', value: `${sum.total} 台` },
+                { label: '设备类型', value: `${sum.types} 类` },
+                { label: '当前版本', value: `${sum.versions} 个` },
+                { label: '服务器组合', value: `${sum.servers} 组` },
+                { label: '最近升级', value: sum.latestUpgradeDate },
+              ]} />
+            ); })()}
 
             {/* Table Card */}
             <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
@@ -14251,13 +14235,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
-                    {deviceConfigUpgrades
-                      .filter(item => {
-                        const matchesName = !cfgSearchName || item.name.toLowerCase().includes(cfgSearchName.toLowerCase());
-                        const matchesOption = cfgSearchOption === '全部' || item.type === cfgSearchOption;
-                        const matchesDate = !cfgSearchDate || item.lastUpgradeTime.startsWith(cfgSearchDate);
-                        return matchesName && matchesOption && matchesDate;
-                      })
+                    {filterDeviceConfigUpgrades(deviceConfigUpgrades, cfgSearchName, cfgSearchOption, cfgSearchDate)
                       .map((item, index) => (
                         <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
                           <td className="px-5 py-4 text-xs font-mono font-bold text-slate-400">{index + 1}</td>
@@ -14329,13 +14307,10 @@ export default function App() {
                     onChange={(e) => setAnomalyDevicesSearchSuperior(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none text-slate-700 transition-all"
                   >
-                    <option value="全部">全部</option>
-                    <option value="黄精1号基站">黄精1号基站</option>
-                    <option value="金线莲智能控制箱">金线莲智能控制箱</option>
-                    <option value="茯苓微灌控制器">茯苓微灌控制器</option>
-                    <option value="厚朴环境调控终端">厚朴环境调控终端</option>
-                    <option value="淫羊藿水肥一体机">淫羊藿水肥一体机</option>
-                    <option value="三七温室监控站">三七温室监控站</option>
+                    <option value="全部">全部上级设备</option>
+                    {anomalyParentOptions(anomalyDevices).map((opt) => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
                   </select>
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -14366,6 +14341,16 @@ export default function App() {
               </div>
             </div>
 
+            {(() => { const sum = summarizeAnomalyDevices(filterAnomalyDevices(anomalyDevices, anomalyDevicesSearchName, anomalyDevicesSearchSuperior, anomalyDevicesSearchDate)); return (
+              <StatsSummaryBar entries={[
+                { label: '筛选后设备', value: `${sum.total} 台` },
+                { label: '在线', value: `${sum.online} 台`, tone: 'text-emerald-600' },
+                { label: '离线', value: `${sum.offline} 台`, tone: 'text-rose-600' },
+                { label: '上级设备', value: `${sum.parents} 台` },
+                { label: '最长离线', value: `${sum.maxOfflineHours} 小时` },
+              ]} />
+            ); })()}
+
             {/* Table Card */}
             <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
               <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
@@ -14392,13 +14377,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
-                    {anomalyDevices
-                      .filter(item => {
-                        const matchesName = !anomalyDevicesSearchName || item.name.toLowerCase().includes(anomalyDevicesSearchName.toLowerCase());
-                        const matchesSuperior = anomalyDevicesSearchSuperior === '全部' || item.parentName === anomalyDevicesSearchSuperior;
-                        const matchesDate = !anomalyDevicesSearchDate || item.lastOnlineTime.startsWith(anomalyDevicesSearchDate);
-                        return matchesName && matchesSuperior && matchesDate;
-                      })
+                    {filterAnomalyDevices(anomalyDevices, anomalyDevicesSearchName, anomalyDevicesSearchSuperior, anomalyDevicesSearchDate)
                       .map((item, index) => (
                         <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
                           <td className="px-5 py-4 text-xs font-mono font-bold text-slate-400">{index + 1}</td>
@@ -15845,10 +15824,10 @@ export default function App() {
                     onChange={(e) => setAiSearchAlarmType(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:outline-none text-slate-700 transition-all font-semibold"
                   >
-                    <option value="全部">全部</option>
-                    <option value="高于阈值">高于阈值</option>
-                    <option value="低于阈值">低于阈值</option>
-                    <option value="图像识别异常">图像识别异常</option>
+                    <option value="全部">全部报警类型</option>
+                    {aiAlertTypeOptions(aiAlarms).map((opt) => (
+                      <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
                   </select>
                 </div>
                 <div className="flex items-center gap-2">
@@ -15878,6 +15857,16 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {(() => { const sum = summarizeAiAlerts(filterAiAlerts(aiAlarms, aiSearchDeviceName, aiSearchAlarmType, aiSearchDate)); return (
+              <StatsSummaryBar entries={[
+                { label: '筛选后预警', value: `${sum.total} 条` },
+                { label: '警报中', value: `${sum.alarming} 条`, tone: 'text-rose-600' },
+                { label: '待处理', value: `${sum.pending} 条`, tone: 'text-amber-600' },
+                { label: '已闭环', value: `${sum.closed} 条` },
+                { label: '涉及设备', value: `${sum.devices} 台` },
+              ]} />
+            ); })()}
 
             {/* Table Card */}
             <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden font-sans">
@@ -15909,13 +15898,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
-                    {aiAlarms
-                      .filter(item => {
-                        const matchesName = !aiSearchDeviceName || item.deviceName.toLowerCase().includes(aiSearchDeviceName.toLowerCase());
-                        const matchesType = aiSearchAlarmType === '全部' || item.alarmType === aiSearchAlarmType;
-                        const matchesDate = !aiSearchDate || item.alarmTime.startsWith(aiSearchDate);
-                        return matchesName && matchesType && matchesDate;
-                      })
+                    {filterAiAlerts(aiAlarms, aiSearchDeviceName, aiSearchAlarmType, aiSearchDate)
                       .map((item, index) => (
                         <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
                           <td className="px-5 py-4 text-xs font-mono font-bold text-slate-400 text-center">{index + 1}</td>

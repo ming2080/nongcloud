@@ -985,3 +985,82 @@ export interface MaterialTypeSummary {
   /** 最近创建日期 YYYY-MM-DD，无数据时为 — */
   latestDate: string;
 }
+
+/** 设备配置升级 / 设备异常监控 / AI预警三页相关类型 */
+export interface DeviceConfigUpgradeItem {
+  id: string;
+  name: string;
+  /** 设备类型，如 LORA基站 */
+  type: string;
+  serial: string;
+  version: string;
+  serverIp: string;
+  port: string;
+  lastUpgrader: string;
+  lastUpgradeTime: string;
+  lastConfigurer: string;
+  lastConfigTime: string;
+}
+
+export interface DeviceConfigUpgradeSummary {
+  total: number;
+  /** 设备类型数（去重） */
+  types: number;
+  /** 当前版本数（去重） */
+  versions: number;
+  /** 服务器地址:端口组合数（去重） */
+  servers: number;
+  /** 最近升级日期 YYYY-MM-DD，无数据时为 — */
+  latestUpgradeDate: string;
+}
+
+export interface AnomalyDeviceItem {
+  id: string;
+  name: string;
+  serial: string;
+  /** 上级设备名称 */
+  parentName: string;
+  location: string;
+  lastOnlineTime: string;
+  /** 离线时长（小时），0 表示在线 */
+  offlineDuration: number;
+}
+
+export interface AnomalyDeviceSummary {
+  total: number;
+  online: number;
+  offline: number;
+  /** 上级设备数（去重） */
+  parents: number;
+  /** 最长离线时长（小时） */
+  maxOfflineHours: number;
+}
+
+export interface AiAlertItem {
+  id: string;
+  deviceName: string;
+  alarmName: string;
+  /** 报警类型，如 高于阈值 */
+  alarmType: string;
+  attribute: string;
+  currentValue: string;
+  triggerCondition: string;
+  alarmTime: string;
+  /** 警报状态：警报 / 正常 */
+  alarmStatus: string;
+  /** 处理状态：待处理 / 已处理 / 误报 */
+  processStatus: string;
+  processDescription: string;
+}
+
+export interface AiAlertSummary {
+  total: number;
+  /** 警报状态为「警报」的条数 */
+  alarming: number;
+  /** 待处理条数 */
+  pending: number;
+  /** 已闭环条数（已处理 + 误报） */
+  closed: number;
+  /** 涉及设备数（去重） */
+  devices: number;
+}
